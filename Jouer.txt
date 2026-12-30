@@ -1,0 +1,26 @@
+JUMP STAR QUIZ
+
+Pour jouer seul ou sur un seul écran, ouvre Jump-Star-Quiz.html.
+La musique démarre après ta première interaction. Les notes dans la barre du haut la coupent. Tu peux aussi régler le volume et les sons dans les réglages.
+
+Choisis Français ou English dans l’en-tête ou les réglages. Pour une aventure solo, essaie Ascension, avec trois étapes et trois vies. Les nouveaux paliers Hyper difficile, Ultra et Chaotic sont disponibles dans Quiz solo et les salons.
+
+Dans Guess Up, active l’inclinaison si le navigateur l’autorise. Tiens l’écran droit vers tes amis. Écran vers le sol pour valider, vers le ciel pour passer. Reviens droit entre chaque carte. Certains téléphones exigent HTTPS pour accéder aux capteurs. Les boutons restent disponibles.
+
+Découvre le jeu avec « Comment jouer ? », puis « Essayer 3 questions ».
+Choisis une réponse avec le doigt, la souris, les touches 1 à 4 ou A à D.
+Après chaque réponse, lis l’explication. À la fin, ouvre une question pour revoir sa solution.
+
+Pour deux joueurs sur un écran, choisis « Entre amis », puis « Un écran ».
+Pour jouer en équipe, essaie « Guess Up ».
+
+Pour 2 à 8 personnes sur plusieurs appareils, utilise un réseau Wi-Fi privé de confiance.
+
+1. Extrais tout le dossier. Sur l’ordinateur hôte, utilise Node.js 24.
+2. Sous Windows, lance « Soirée réseau.cmd ». Sur les autres systèmes, exécute node scripts/serve-local.mjs --lan depuis le dossier extrait.
+3. Laisse la fenêtre ouverte. Sur chaque appareil, ouvre l’adresse du réseau affichée dans la fenêtre, par exemple http://192.168.1.20:8080/. L’adresse 127.0.0.1 ne fonctionne que sur l’ordinateur hôte.
+4. Va dans « Entre amis », puis « En réseau ». Choisis ton pseudo. Une personne crée un salon et partage le code. Les autres le rejoignent et indiquent quand elles sont prêtes.
+5. Ferme la fenêtre du serveur après la partie. Les scores de la soirée sont temporaires. Le serveur fonctionne en HTTP sur le réseau local. Ne l’expose pas sur Internet.
+
+Les profils et les bonus restent dans le navigateur utilisé pour jouer. Le fichier hors ligne et l’adresse réseau ont chacun leur sauvegarde.
+Les adversaires du mode Duel local et les conversations du Village sont simulés. Pour affronter tes amis, utilise « Entre amis ».

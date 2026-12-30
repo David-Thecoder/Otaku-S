@@ -1,0 +1,162 @@
+/* ==========================================================================
+   DUEL EN LIGNE RÉEL — salons privés (Supabase Edge Functions, mode live).
+   Entry (create / join), salle d'attente avec avatars réels, attente des
+   adversaires, puis VictoryCeremony en mode "online" (classement officiel).
+   Aucune classe de simulation locale ici : le tag "Simulation" n'existe pas
+   dans ce parcours.
+   ========================================================================== */
+
+.jsq-online{position:relative}
+.jsq-online--quiz{overflow:hidden;background:#0b0d1c}
+.jsq-online--waiting{overflow:auto}
+
+/* Live badge in the top bar (replaces the demo tag) */
+.jsq-dueltag--live{color:#c9ffe3;border-color:#61efa966;background:#61efa91c}
+.jsq-duelhud .jsq-duelhud-live{text-transform:none;background:#61efa91c;border-color:#61efa966;color:#c9ffe3}
+
+/* ---------- Entry: create / join ---------- */
+.jsq-online-entry{width:100%;max-width:920px;margin:0 auto;padding:clamp(18px,3.4vw,34px) clamp(14px,3vw,30px) 30px;display:flex;flex-direction:column;gap:16px}
+.jsq .jsq-online-entry-head{background:none;border:0;z-index:1}
+.jsq-online-entry-head>small{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.jsq .jsq-online-entry-head h1{margin:8px 0 8px;transform:skewX(-8deg);font:italic 900 clamp(38px,6vw,68px)/.9 var(--display);letter-spacing:.2px;text-shadow:0 4px 0 #140b36,0 10px 24px #0907268a;color:#fff}
+.jsq-online-entry-head h1 em{font-style:normal;color:var(--gold)}
+.jsq-online-entry-head p{margin:0;color:#c3c7e6;font-size:14.5px;font-weight:500;line-height:1.45;max-width:70ch}
+.jsq-online-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.jsq-online-card{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(180deg,#1b1b3b,#111027 74%);border:1px solid #ffffff1c;box-shadow:0 12px 26px #04041359,inset 0 1px 0 #ffffff14}
+.jsq-online-card h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17.5px;font-weight:850;letter-spacing:-.2px;color:#fff}
+.jsq-online-card>p{margin:0;color:#b3b8d8;font-size:13px;font-weight:500;line-height:1.45}
+.jsq-online-card .jsq-duelvs-diff{margin-top:2px}
+.jsq-online-card .jsq-duelvs-diff>div{flex-wrap:wrap}
+.jsq-online-card .jsq-duelbtn{width:100%;margin-top:auto}
+.jsq-online-join{display:flex;flex-direction:column;gap:6px}
+.jsq-online-join label{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a9aecd}
+.jsq .jsq-online-codeinput{width:100%;min-height:54px;padding:0 14px;border-radius:14px;border:1.5px solid #ffffff26;background:#0c0d1f;color:#fff;font:900 24px/1 'Segoe UI',system-ui,sans-serif;letter-spacing:5px;text-transform:uppercase;text-align:center;outline:none}
+.jsq .jsq-online-codeinput::placeholder{color:#5d6290;letter-spacing:4px;font-weight:800;font-size:19px}
+.jsq .jsq-online-codeinput:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px #ffda3840}
+.jsq-online-join small{font-size:11.5px;font-weight:600;color:#8f95bd}
+.jsq .jsq-online-joinbtn{margin-top:8px}
+
+/* ---------- Errors / sync notices ---------- */
+.jsq-online-error{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 12px;border-radius:13px;background:#ff5d7a1c;border:1px solid #ff5d7a59;color:#ffd3d9;font-size:13px;font-weight:700;line-height:1.4}
+.jsq-online-error>svg,.jsq-online-error>span:first-child{flex:none;margin-top:1px}
+.jsq .jsq-online-error-x{flex:none;margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ffffff12;border:1px solid #ffffff1f;color:#ffb3bd}
+.jsq-online-sync{display:flex;align-items:center;gap:6px;margin:10px 0 0;padding:8px 11px;border-radius:11px;background:#ffd98a14;border:1px solid #ffd98a40;color:#ffe0a3;font-size:12px;font-weight:700}
+
+/* ---------- Lobby ---------- */
+.jsq-online-lobby{width:100%;max-width:920px;margin:0 auto;padding:clamp(16px,3vw,30px) clamp(14px,3vw,30px) 28px;display:flex;flex-direction:column;gap:16px}
+.jsq .jsq-online-lobby-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 20px;background:none;border:0;z-index:1}
+.jsq-online-lobby-head>div:first-child{flex:1;min-width:min(100%,280px)}
+.jsq-online-lobby-head small{display:inline-flex;align-items:center;gap:6px;color:#c8ccff;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+.jsq .jsq-online-lobby-head h1{margin:8px 0 8px;transform:skewX(-8deg);font:italic 900 clamp(34px,5.4vw,58px)/.92 var(--display);letter-spacing:.2px;text-shadow:0 4px 0 #140b36,0 10px 24px #0907268a;color:#fff}
+.jsq-online-lobby-head h1 em{font-style:normal;color:var(--gold)}
+.jsq-online-lobby-head p{margin:0;color:#c3c7e6;font-size:14px;font-weight:500;line-height:1.45;max-width:62ch}
+.jsq-online-codebox{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:214px;padding:12px 16px 13px;border-radius:20px;background:radial-gradient(circle at 50% 0%,#5b3bd96b,#14122e 70%);border:1.5px solid #ffda3866;box-shadow:0 12px 28px #04041373}
+.jsq-online-codebox>span{font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#ffe27a}
+.jsq-online-code{display:block;font:900 36px/1 'Segoe UI',system-ui,sans-serif;letter-spacing:8px;padding-left:8px;color:#fff;text-shadow:0 3px 0 #140b36;user-select:all;-webkit-user-select:all}
+.jsq .jsq-online-copy{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff2b;color:#fff;font-size:13px;font-weight:800}
+.jsq .jsq-online-copy:hover{background:#ffffff24}
+
+.jsq-online-roster{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.jsq-online-seat{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0;padding:16px 10px 12px;border-radius:20px;background:linear-gradient(180deg,#1b1b3b,#111027 74%);border:1px solid #ffffff1c;box-shadow:0 10px 22px #0404134d}
+.jsq-online-seat.is-me{border-color:#ffda3866;background:linear-gradient(180deg,#2a2350,#15122e 74%)}
+.jsq-online-seat.is-ready{border-color:#61efa95c}
+.jsq-online-seat.is-ready.is-me{border-color:#ffda3899}
+.jsq-online-seat.is-empty{justify-content:center;background:#ffffff05;border-style:dashed;border-color:#ffffff24;box-shadow:none;min-height:172px}
+.jsq-online-seat-ava{display:grid;place-items:center;width:84px;height:84px;margin-bottom:4px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#3b3175,#15112c);border:2px solid #ffffff2b;flex:none}
+.jsq-online-seat.is-me .jsq-online-seat-ava{border-color:var(--gold)}
+.jsq-online-seat.is-ready .jsq-online-seat-ava{border-color:#61efa9}
+.jsq-online-seat.is-empty .jsq-online-seat-ava{width:62px;height:62px;background:#ffffff08;border-style:dashed}
+.jsq-online-seat strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:850;color:#fff;letter-spacing:-.1px}
+.jsq-online-seat small{font-size:11px;font-weight:700;color:#a9aecd}
+.jsq-online-seat>em{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 9px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1a;color:#a9aecd;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap}
+.jsq-online-seat>em.is-ready{background:#61efa91f;border-color:#61efa966;color:#b9ffd9}
+.jsq-online-seat.is-empty strong{color:#8f95bd;font-size:13px}
+.jsq-online-seat.is-empty small{color:#6d739e;font-size:10.5px}
+
+.jsq-online-lobby-actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:12px 16px;padding:14px;border-radius:20px;background:#ffffff09;border:1px solid #ffffff14}
+.jsq-online-lobby-actions--done{align-items:center}
+.jsq .jsq-online-ready{display:flex;align-items:center;gap:12px;flex:1 1 280px;min-height:64px;padding:10px 16px;border-radius:16px;background:#ffffff0c;border:1.5px solid #ffffff26;color:#fff;text-align:left}
+.jsq .jsq-online-ready:hover{background:#ffffff16}
+.jsq .jsq-online-ready.is-on{background:linear-gradient(#61efa9,#2fc982);border-color:#b9ffd9;color:#0c2419;box-shadow:inset 0 2px #ffffff60,0 5px #178a55,0 12px 24px #2fc98238}
+.jsq-online-ready span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.jsq-online-ready b{font-size:16px;font-weight:900;letter-spacing:-.1px}
+.jsq-online-ready small{font-size:12px;font-weight:700;color:#b3b8d8;line-height:1.3}
+.jsq-online-ready.is-on small{color:#123a29}
+.jsq-online-start{flex:1 1 260px;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.jsq .jsq-online-start .jsq-duelbtn{width:100%}
+.jsq .jsq-online-start .jsq-duelbtn:disabled{filter:grayscale(.55) brightness(.72);box-shadow:none;cursor:not-allowed}
+.jsq-online-start small{font-size:12px;font-weight:700;color:#b3b8d8;text-align:center;line-height:1.35}
+.jsq-online-wait-host{display:flex;align-items:center;gap:8px;flex:1 1 280px;margin:0;padding:12px 14px;border-radius:14px;background:#ffffff08;border:1px dashed #ffffff24;color:#d5d8f5;font-size:13.5px;font-weight:700;line-height:1.4}
+.jsq-online-done{display:flex;align-items:center;gap:7px;margin:0;color:#c9ffe3;font-size:14.5px;font-weight:850}
+.jsq-online-spinner{width:20px;height:20px;border-width:3px;flex:none}
+
+/* ---------- Waiting for the other players ---------- */
+.jsq-online-wait{flex:1;width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(26px,5vw,50px) clamp(14px,4vw,26px) 34px}
+.jsq-online-wait>small{display:inline-flex;margin-top:8px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.jsq .jsq-online-wait h1{margin:0;transform:skewX(-8deg);font:italic 900 clamp(32px,5.6vw,52px)/.94 var(--display);letter-spacing:.2px;text-shadow:0 4px 0 #140b36,0 10px 24px #0907268a;color:#fff}
+.jsq-online-wait h1 em{font-style:normal;color:var(--gold)}
+.jsq-online-wait>p{margin:0;color:#c3c7e6;font-size:14px;font-weight:500;line-height:1.45;max-width:48ch}
+.jsq-online-wait-self{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 16px;border-radius:18px;background:radial-gradient(circle at 50% 0%,#5b3bd952,#14122e 72%);border:1px solid #ffda3840}
+.jsq-online-wait-self span{font-size:10.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#ffe27a}
+.jsq-online-wait-self strong{font:900 34px/1.05 'Segoe UI',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.jsq-online-wait-self small{font-size:12px;font-weight:700;color:#b3b8d8}
+.jsq-online-wait-list{list-style:none;display:flex;flex-direction:column;gap:8px;width:100%;margin:4px 0 0;padding:0}
+.jsq-online-wait-list li{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 12px 8px 8px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff14;text-align:left}
+.jsq-online-wait-list li.is-done{border-color:#61efa940}
+.jsq-online-wait-ava{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#3b3175,#15112c);border:2px solid #ffffff26}
+.jsq-online-wait-list strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;color:#fff}
+.jsq-online-wait-list li> b{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:900;color:#c9ffe3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jsq-online-wait-list li> em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12px;font-weight:800;color:#ffda38;white-space:nowrap}
+.jsq-online-dots{display:inline-flex;gap:3px}
+.jsq-online-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:jsq-online-dot 1.1s ease-in-out infinite}
+.jsq-online-dots i:nth-child(2){animation-delay:.16s}
+.jsq-online-dots i:nth-child(3){animation-delay:.32s}
+@keyframes jsq-online-dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.jsq-online-wait>.jsq-duelbtn{width:100%;max-width:320px;margin-top:6px}
+
+/* ---------- Online HUD inside Play (no invented rivals) ---------- */
+.jsq-duelhud--online{margin-bottom:14px}
+.jsq-duelhud-solo{display:flex;align-items:center;gap:10px;min-width:0}
+.jsq-duelhud-solo .jsq-duelhud-ava{width:40px;height:40px}
+.jsq-duelhud-solo .jsq-duelhud-ava svg{width:34px;height:34px}
+.jsq-duelhud-solo .jsq-duelhud-who strong{font-size:13px}
+.jsq-duelhud-solo .jsq-duelhud-who small{font-size:13.5px}
+.jsq-duelhud-solo p{display:flex;align-items:center;gap:6px;margin:0 0 0 auto;color:#aab0d0;font-size:11.5px;font-weight:700;line-height:1.35;text-align:right;max-width:30ch}
+
+/* ---------- Responsive ---------- */
+@media(max-width:820px){
+.jsq-online-roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:720px){
+.jsq-online-entry-grid{grid-template-columns:minmax(0,1fr)}
+.jsq-online-codebox{width:100%;align-items:center}
+.jsq-online-lobby-head>div:first-child{min-width:0;flex-basis:100%}
+.jsq .jsq-online-entry-head h1,.jsq .jsq-online-lobby-head h1{font-size:clamp(32px,9.6vw,44px)}
+}
+@media(max-width:520px){
+.jsq-online-seat{padding:12px 6px 10px;border-radius:16px}
+.jsq-online-seat-ava{width:64px;height:64px}
+.jsq-online-seat strong{font-size:12.5px}
+.jsq-online-seat small{font-size:10px}
+.jsq-online-seat.is-empty{min-height:146px}
+.jsq-online-seat.is-empty .jsq-online-seat-ava{width:48px;height:48px}
+.jsq-online-lobby-actions{padding:10px}
+.jsq-online-code{font-size:30px;letter-spacing:6px}
+.jsq-online-wait-self strong{font-size:28px}
+.jsq-duelhud-solo p{display:none}
+}
+@media(max-width:430px){
+.jsq-duelbar .jsq-online-copy{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+.jsq-online-dots i{animation:none;opacity:.7}
+}
+
+/* ---------- Home banner (live accounts): real online CTA + secondary local demo ---------- */
+.jsq-duelbanner-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.jsq-duelbanner-actions .jsq-duelbanner-cta{margin-top:0}
+.jsq .jsq-duelbanner-sim{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff24;color:#d5d8f5;font-size:12.5px;font-weight:800;white-space:nowrap}
+.jsq .jsq-duelbanner-sim:hover{background:#ffffff1c}
+@media(max-width:430px){
+.jsq .jsq-duelbanner-sim{white-space:normal;text-align:left;line-height:1.25;padding:8px 12px}
+}

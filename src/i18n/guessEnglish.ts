@@ -1,0 +1,15 @@
+export const guessEnglish:Record<string,string>={
+'Tout mélanger':'Mix everything','Animes & mangas':'Anime & manga','Animes':'Anime','Personnages cultes':'Iconic characters','Mèmes & culture otaku':'Memes & otaku culture','Mèmes':'Memes',
+'L’Attaque des Titans':'Attack on Titan','Le pouvoir de l’amitié':'The power of friendship',
+'trésor':'treasure','démon':'demon','murs':'walls','sorcellerie':'sorcery','malédiction':'curse','super-héros':'superhero','chasseur':'hunter',
+'magicienne':'magical girl','lune':'moon','espion':'spy','famille':'family','tronçonneuse':'chainsaw','carnet':'notebook','alchimie':'alchemy','frères':'brothers',
+'Anges':'Angels','cheveux':'hair','renard':'fox','chapeau':'hat','élastique':'rubber','boîte':'box','cicatrice':'scar','liberté':'freedom',
+'bandeau':'blindfold','yeux':'eyes','professeur':'teacher','électricité':'electricity','jaune':'yellow','chignon':'hair bun','nettoyage':'cleaning',
+'espionne':'spy','télépathie':'telepathy','cacahuètes':'peanuts','pomme':'apple','chauve':'bald','unique':'single','bambou':'bamboo','masque':'mask',
+'bleu':'blue','oiseau':'bird','rouge':'red','ange':'angel','générique':'opening theme','idole':'idol','danse':'dance','passion':'passion',
+'personnage':'character','préférée':'favorite','autre monde':'another world','transporté':'transported','genre':'genre','déguiser':'dress up',
+'musique':'music','montage':'editing','révéler':'reveal','fin':'ending','surprendre':'surprise','discours':'speech','convaincre':'persuade',
+'amis':'friends','victoire':'victory','poing':'fist','froide':'cold','timide':'shy','caractère':'personality','plans':'shots','personnages':'characters',
+'scénario':'plot','survit':'survives','héros':'hero','équipage':'crew','maître':'master','école':'school','salon':'convention',
+'Équipe A':'Team A','Équipe B':'Team B','Manche':'Round','cartes':'cards','carte':'card',
+};

@@ -1,0 +1,9 @@
+.language-picker{display:flex;align-items:center;gap:10px;color:#d1c8eb;font-size:14px;flex-shrink:0}
+.language-picker select{color:#fff;background:#27233f;border:1px solid #5e4d7b;border-radius:11px;min-height:40px;padding:6px 9px;font:800 13px 'Nunito Sans',sans-serif;max-width:100%}
+.language-picker select:focus-visible{outline:3px solid #79deff;outline-offset:2px}
+.jsq-account .language-picker>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.jsq-account .language-picker select{width:86px}
+@media(max-width:650px){.jsq-account .language-picker select{width:72px;padding-inline:3px;font-size:11px}.jsq .jsq-account .music-toggle{display:none}.jsq-account .language-picker{max-width:74px}}
+@media(max-width:360px){.jsq-account button:nth-child(-n+2){display:none!important}.jsq-account .language-picker select{width:72px}}
+.jsq-duelvs-diff{flex-wrap:wrap}
+.jsq-box{max-height:92dvh;overflow:auto}

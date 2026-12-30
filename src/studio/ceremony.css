@@ -1,0 +1,249 @@
+/* ==========================================================================
+   VictoryCeremony — full-screen Smash-style duel celebration (Mode Découverte).
+   Original CSS artwork: rays, speed lines, halftone, confetti, title cards.
+   The `.still` / `.jsq.quiet` variants keep every piece of information without motion.
+   ========================================================================== */
+
+.jsq-cer{--cer-accent:#ffe04a;--cer-accent2:#ff7a1a;--cer-glow:#ff9d2e;position:fixed;inset:0;z-index:70;overflow:auto;display:flex;flex-direction:column;isolation:isolate;color:#fff;font:600 16px/1.35 'Segoe UI',system-ui,sans-serif;background:#0b0820;scrollbar-color:#4a3a7a #0b0820;overscroll-behavior:contain}
+.jsq-cer--victory{background:radial-gradient(1100px 640px at 30% 34%,#6a2a9e 0%,#2f1a70 42%,#130c36 78%,#0a0722 100%)}
+.jsq-cer--podium{background:radial-gradient(1100px 640px at 30% 34%,#1f4a9a 0%,#1a2a6e 45%,#0e1338 80%,#080b22 100%)}
+.jsq-cer--defeat{background:radial-gradient(1100px 640px at 30% 34%,#38266e 0%,#1c1a50 46%,#0c0b28 82%,#070718 100%)}
+
+/* ---------- Animated background layers ---------- */
+.jsq-cer-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.jsq-cer-rays{position:absolute;left:50%;top:44%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(from 0deg,var(--cer-accent) 0deg 5deg,transparent 5deg 18deg);opacity:.2;mask-image:radial-gradient(circle,#000 0 12%,#0009 34%,transparent 64%);-webkit-mask-image:radial-gradient(circle,#000 0 12%,#0009 34%,transparent 64%);animation:jsq-spin 70s linear infinite}
+.jsq-cer--defeat .jsq-cer-rays{opacity:.09;animation-duration:120s}
+.jsq-cer-speed{position:absolute;inset:-20%;background:repeating-conic-gradient(from 8deg at 34% 48%,#ffffff1f 0deg .5deg,transparent .5deg 4.2deg);opacity:.8;mask-image:radial-gradient(circle at 34% 48%,transparent 0 25%,#000 52%,transparent 80%);-webkit-mask-image:radial-gradient(circle at 34% 48%,transparent 0 25%,#000 52%,transparent 80%)}
+.jsq-cer-halftone{position:absolute;inset:0;background:radial-gradient(#ffffff2e 1.4px,transparent 1.7px) 0 0/13px 13px;opacity:.55;mask-image:radial-gradient(ellipse at 84% 90%,#000 0,transparent 56%);-webkit-mask-image:radial-gradient(ellipse at 84% 90%,#000 0,transparent 56%)}
+.jsq-cer-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 34% 42%,transparent 38%,#05030fa3 100%),linear-gradient(180deg,#05030f55 0,transparent 14%,transparent 80%,#05030fb8 100%)}
+.jsq-cer-particles{position:absolute;inset:0}
+.jsq-cer-particles i{position:absolute;top:-6vh;display:block;border-radius:2px;opacity:.92;animation-name:jsq-cer-fall;animation-timing-function:linear;animation-iteration-count:infinite}
+.jsq-cer--defeat .jsq-cer-particles{opacity:.3}
+@keyframes jsq-cer-fall{from{translate:0 -8vh;rotate:0deg}to{translate:0 118vh;rotate:680deg}}
+
+/* ---------- Top bar ---------- */
+.jsq .jsq-cer-top{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:10px;padding:12px clamp(14px,3vw,34px);background:linear-gradient(180deg,#0c0b20f2,#0b0a1ecc);border-bottom:1px solid #ffffff12}
+.jsq .jsq-cer-brand{flex:none;gap:8px;color:#fff;font:italic 19px/1 var(--display);letter-spacing:.5px;text-align:left}
+.jsq-cer-brand svg{flex:none}
+.jsq-cer-brand span{display:flex;flex-direction:column;gap:3px}
+.jsq-cer-brand small{font:900 9px/1 'Segoe UI',sans-serif;letter-spacing:2.4px;color:var(--cer-accent)}
+.jsq-cer-sim{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1f;font-size:11.5px;font-weight:800;color:#d5d8ff;white-space:nowrap}
+.jsq-cer-top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.jsq-cer-sim+.jsq-cer-top-actions{margin-left:0}
+.jsq .jsq-cer-topbtn{min-height:44px;padding:0 13px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff26;font-size:13px;font-weight:800;color:#fff;gap:6px;white-space:nowrap}
+.jsq .jsq-cer-topbtn:hover{background:#ffffff22}
+
+/* ---------- Stage layout ---------- */
+.jsq .jsq-cer-stage{position:relative;z-index:2;flex:none;overflow:visible;width:min(1280px,100% - 2*clamp(14px,3vw,34px));margin:0 auto;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(330px,.84fr);gap:clamp(16px,2.4vw,36px);align-items:start;padding:clamp(2px,1vw,10px) 0 20px;overscroll-behavior:auto}
+
+/* ---------- Hero column ---------- */
+.jsq-cer-hero{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.jsq-cer-splash{display:flex;flex-direction:column;align-items:center;text-align:center}
+.jsq-cer-kicker{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 13px;border-radius:999px;background:linear-gradient(180deg,#fff3b8,var(--cer-accent));color:#1b1233;font-size:11.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 0 #00000059,0 10px 22px #0000004d;animation:jsq-fade .4s ease-out both}
+.jsq .jsq-cer-title{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .02em;margin:10px 0 4px;padding:0 6px;transform:none;font:inherit;letter-spacing:normal;text-shadow:none;outline:none;max-width:100%}
+.jsq .jsq-cer-title:focus{outline:none}
+.jsq-cer-title span{display:inline-block;font:normal clamp(56px,8.6vw,128px)/1.05 var(--display);padding-inline:.2em;margin-inline:-.18em;letter-spacing:.5px;transform:rotate(-2deg);background:linear-gradient(180deg,#fffbe6 0%,var(--cer-accent) 42%,var(--cer-accent2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(2px 0 0 #1b1233) drop-shadow(-2px 0 0 #1b1233) drop-shadow(0 3px 0 #1b1233) drop-shadow(0 5px 0 #1b1233) drop-shadow(0 11px 0 #140b36b8) drop-shadow(0 20px 28px #000000a6);animation:jsq-cer-char .6s cubic-bezier(.16,1.35,.3,1) both;animation-delay:calc(var(--i) * 36ms + 140ms)}
+@keyframes jsq-cer-char{from{opacity:0;transform:translateY(34px) scale(.45) rotate(-14deg) skewX(-6deg)}}
+/* Filtered title glyphs are painted as stacking contexts; keep the headline above their long drop shadow on small screens */
+.jsq-cer-headline{position:relative;z-index:2;margin:2px 10px 0;font-size:clamp(19px,2.3vw,29px);font-weight:900;letter-spacing:-.3px;color:#fff;text-shadow:0 2px 0 #120b33,0 6px 16px #000000a6;animation:jsq-cer-pop .45s cubic-bezier(.16,1.2,.3,1) both;animation-delay:.5s}
+@keyframes jsq-cer-pop{from{opacity:0;transform:translateY(14px)}}
+
+.jsq-cer-figure{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;margin-top:4px;padding-top:14px}
+.jsq-cer-halo{position:absolute;top:42px;left:50%;width:min(480px,100%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--cer-glow) 0%,#ff9d2e33 38%,transparent 68%);background:radial-gradient(circle,var(--cer-glow) 0%,color-mix(in srgb,var(--cer-glow) 40%,transparent) 36%,transparent 68%);opacity:.6;filter:blur(6px)}
+.jsq-cer-orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#ffffff59,transparent 62%);border:2px solid #ffffff38;border-color:color-mix(in srgb,var(--cer-accent) 62%,transparent);opacity:.65}
+.jsq-cer-orb--one{left:7%;top:24%;width:54px;height:54px;animation:jsq-cer-float 5.2s ease-in-out infinite}
+.jsq-cer-orb--two{right:9%;top:58%;width:34px;height:34px;animation:jsq-cer-float 4.4s ease-in-out .7s infinite}
+@keyframes jsq-cer-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.jsq-cer-rankpill,.jsq-cer-winnerchip,.jsq-cer-perfect{position:absolute;top:4px;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:900;white-space:nowrap;animation:jsq-cer-pop .45s cubic-bezier(.16,1.2,.3,1) both;animation-delay:.7s}
+.jsq-cer-rankpill{left:clamp(0px,1.6vw,16px);background:linear-gradient(180deg,#fff3a6,var(--cer-accent));color:#1b1233;box-shadow:0 4px 0 #0000004d,0 10px 20px #00000059;transform:rotate(-4deg)}
+.jsq-cer-perfect{right:clamp(0px,1.6vw,16px);background:linear-gradient(180deg,#b8f6ff,#5be3f5);color:#10233a;box-shadow:0 4px 0 #0b3a4d80,0 10px 20px #00000059;transform:rotate(3deg)}
+.jsq-cer-winnerchip{right:clamp(0px,1.6vw,16px);background:#120d2ee6;border:1px solid #ffffff2e;color:#d7daff;font-weight:700;box-shadow:0 6px 16px #00000073;padding:4px 12px 4px 5px;gap:7px}
+.jsq-cer-winnerchip b{color:var(--cer-accent);font-weight:900}
+.jsq-cer-winnerchip-ava{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a2158;flex:none}
+.jsq-cer-winnerchip-ava svg{width:28px;height:28px}
+
+.jsq-cer-avatar-wrap{position:relative;z-index:2;display:grid;place-items:center;margin-top:2px}
+.jsq-cer-avatar-wrap:before{content:'';position:absolute;bottom:4px;left:50%;width:min(370px,86%);height:44px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#000000a6,transparent 70%);filter:blur(4px);z-index:-1}
+.jsq .jsq-cer-avatar{width:clamp(230px,26vw,330px);height:auto;aspect-ratio:1;filter:drop-shadow(0 20px 22px #040214a6) drop-shadow(0 0 28px #ffffff26);animation:jsq-cer-hero .78s cubic-bezier(.16,1.25,.3,1) both,jsq-cer-float 3.8s ease-in-out 1.05s infinite}
+@keyframes jsq-cer-hero{from{opacity:0;transform:translateY(40px) scale(.66)}}
+
+.jsq-cer-nameplate{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;margin-top:-14px;padding:9px 28px 11px;border-radius:18px;background:linear-gradient(180deg,#1d1640f5,#0c0a1ff7);border:2px solid var(--cer-accent);box-shadow:0 6px 0 #00000066,0 18px 34px #00000073,0 0 34px #ffffff1a;transform:skewX(-6deg);max-width:100%;animation:jsq-cer-pop .5s cubic-bezier(.16,1.2,.3,1) both;animation-delay:.62s}
+.jsq-cer-nameplate>*{transform:skewX(6deg)}
+.jsq-cer-nameplate small{font-size:10.5px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--cer-accent);text-align:center}
+.jsq-cer-nameplate strong{font:normal clamp(24px,2.6vw,34px)/1.05 var(--display);letter-spacing:.6px;color:#fff;max-width:100%;overflow-wrap:anywhere;text-align:center;text-shadow:0 3px 0 #00000080}
+.jsq-cer-nameplate-score{font-size:19px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.jsq-cer-nameplate-score small{font-size:11px;letter-spacing:.6px;color:#c9cdea}
+
+.jsq-cer-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,640px);margin-top:14px}
+.jsq-cer-stats>div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px 9px;border-radius:14px;background:#0b0820a6;border:1px solid #ffffff1f;backdrop-filter:blur(6px)}
+.jsq-cer-stats small{font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#b9bedb;text-align:center;line-height:1.2}
+.jsq-cer-stats strong{font-size:clamp(17px,1.8vw,22px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+.jsq-cer-stats strong span{font-size:.68em;color:#b9bedb;font-weight:800}
+.jsq-cer-subline{margin:10px 8px 0;font-size:14.5px;font-weight:700;color:#ffe6b0;text-align:center;text-shadow:0 2px 8px #000000a6;line-height:1.4}
+
+/* ---------- Right panel ---------- */
+.jsq-cer-panel{display:flex;flex-direction:column;gap:11px;min-width:0}
+.jsq-cer-card{min-width:0;padding:13px 14px;border-radius:20px;background:linear-gradient(180deg,#181538eb,#0f0d23f5);border:1px solid #ffffff1f;box-shadow:0 14px 34px #02020e73,inset 0 1px 0 #ffffff14;backdrop-filter:blur(8px);animation:jsq-cer-pop .5s cubic-bezier(.16,1.1,.3,1) both;animation-delay:.35s}
+.jsq-cer-panel>.jsq-cer-card:nth-child(2){animation-delay:.45s}
+.jsq-cer-panel>.jsq-cer-card:nth-child(3){animation-delay:.55s}
+.jsq-cer-panel>.jsq-cer-quote{animation:jsq-cer-pop .5s cubic-bezier(.16,1.1,.3,1) both;animation-delay:.65s}
+.jsq-cer-panel>.jsq-cer-actions{animation:jsq-cer-pop .5s cubic-bezier(.16,1.1,.3,1) both;animation-delay:.72s}
+
+.jsq-cer-moment{display:flex;align-items:center;gap:12px;border-color:#ffffff2b;background:linear-gradient(100deg,#2a1e5ce6,#14102fe6 62%,#1c1140e6)}
+.jsq-cer-moment-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#fff3a6,var(--cer-accent) 45%,var(--cer-accent2));box-shadow:0 4px 0 #00000066,0 0 22px #ffffff2b;transform:rotate(-5deg)}
+.jsq-cer-moment>div{min-width:0}
+.jsq-cer-moment small{display:block;font-size:9.5px;font-weight:900;letter-spacing:1.4px;color:var(--cer-accent)}
+.jsq-cer-moment strong{display:block;margin-top:1px;font-size:17px;font-weight:900;color:#fff;letter-spacing:-.2px}
+.jsq-cer-moment p{margin:2px 0 0;font-size:12.5px;font-weight:500;color:#c6cae6;line-height:1.4}
+
+.jsq-cer-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.jsq .jsq-cer-card-head h2{display:flex;align-items:center;gap:7px;margin:0;font-size:15px;font-weight:850;letter-spacing:-.2px;color:#fff}
+.jsq-cer-card-head>span{font-size:11px;font-weight:800;color:#b9bedb;white-space:nowrap}
+.jsq-cer-reward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.jsq-cer-reward{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff14;text-align:center;min-width:0}
+.jsq-cer-reward small{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#aab0d0;line-height:1.2}
+.jsq-cer-reward strong{font-size:17px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.jsq-cer-reward strong.is-down{color:#ff9aa8}
+
+.jsq-cer-ladder{margin-top:10px;padding-top:9px;border-top:1px dashed #ffffff1c}
+.jsq-cer-ladder-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.jsq-cer-tier{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1f;color:var(--tier,#fff);font-size:12px;font-weight:850;white-space:nowrap}
+.jsq-cer-ladder-head b{font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+.jsq-cer-ladder-head b.is-up{background:#61efa924;color:#8ff7c4;border:1px solid #61efa966}
+.jsq-cer-ladder-bar{height:9px;margin-top:8px;border-radius:999px;background:#ffffff14;overflow:hidden}
+.jsq-cer-ladder-bar span{display:block;height:100%;border-radius:inherit;transition:width .7s cubic-bezier(.16,1,.3,1)}
+.jsq-cer-ladder>small{display:block;margin-top:6px;font-size:11.5px;font-weight:600;color:#aab0d0;line-height:1.42}
+.jsq-cer-levelup{display:flex;align-items:center;gap:7px;margin-top:10px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,var(--cer-accent),var(--cer-accent2));color:#1b1233;font-size:13px;font-weight:900;box-shadow:0 4px 0 #0000004d}
+.jsq-cer-unlocks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.jsq-cer-unlocks>span{display:inline-flex;align-items:center;gap:5px;flex-basis:100%;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#b9bedb}
+.jsq-cer-unlocks b{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#ffffff0e;border:1px solid #ffffff1f;font-size:12px;font-weight:800;color:#f0f1ff}
+.jsq-cer-unlocks b i{font-style:normal;color:#8ff7c4;font-weight:900}
+
+.jsq-cer-standings ol{list-style:none;display:flex;flex-direction:column;gap:5px;margin:0;padding:0}
+.jsq-cer-standings li{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 8px 5px 6px;border-radius:12px;background:#ffffff08;border:1px solid transparent;min-width:0}
+.jsq-cer-standings li.rank-1:not(.is-me){background:#ffd23f12}
+.jsq-cer-standings li.is-me{background:linear-gradient(90deg,#ffda3829,#ffffff0a);border-color:#ffda3873}
+.jsq-cer-pos{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#ffffff14;color:#dfe3ff;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.jsq-cer-standings li.rank-1 .jsq-cer-pos{background:#ffda38;color:#1b1233}
+.jsq-cer-standings li.rank-2 .jsq-cer-pos{background:#dfe7ff;color:#1b1233}
+.jsq-cer-standings li.rank-3 .jsq-cer-pos{background:#ffb07a;color:#2b1408}
+.jsq-cer-rowava{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#3a2f78,#17122f);border:1.5px solid #ffffff26;flex:none}
+.jsq-cer-rowava svg{width:40px;height:40px}
+.jsq-cer-standings li.is-me .jsq-cer-rowava{border-color:#ffda3880}
+.jsq-cer-rowho{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.jsq-cer-rowho strong{font-size:14px;font-weight:850;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jsq-cer-standings li.is-me .jsq-cer-rowho strong{color:#ffe27a}
+.jsq-cer-rowho small{font-size:11px;font-weight:600;color:#a9aecd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jsq-cer-rowpts{display:flex;flex-direction:column;align-items:flex-end;font-size:16px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.jsq-cer-rowpts small{font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#9fa4c4;text-transform:uppercase}
+.jsq-cer-tie{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font-size:11px;font-weight:600;color:#b9bedb;line-height:1.4}
+
+.jsq-cer-quote{display:flex;align-items:center;gap:10px;margin:0;padding:11px 14px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff16;border-left:4px solid var(--cer-accent)}
+.jsq-cer-quote-ava{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 30%,#3a2f78,#17122f);border:1.5px solid #ffffff2b}
+.jsq-cer-quote-ava svg{width:42px;height:42px}
+.jsq-cer-quote p{margin:0;font-size:14px;font-weight:600;font-style:italic;color:#f0f1ff;line-height:1.4}
+
+/* Global `.jsq footer` card styles must not leak into the ceremony's semantic footers */
+.jsq .jsq-cer-quote footer{display:block;margin:3px 0 0;padding:0;background:none;border:0;border-radius:0;font-size:12px;font-weight:850;color:var(--cer-accent)}
+.jsq .jsq-cer-quote>div{flex:1;min-width:0}
+.jsq .jsq-cer-foot{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;margin-top:0;padding:8px clamp(14px,3vw,34px) 14px;background:none;border:0;border-radius:0;font-size:11px;font-weight:600;color:#b9bedb}
+.jsq .jsq-cer-foot>div{flex:none}
+
+.jsq-cer-actions{display:flex;flex-direction:column;gap:8px}
+.jsq .jsq-cer-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 20px;border-radius:16px;background:linear-gradient(180deg,#fff5a8,var(--cer-accent) 44%,var(--cer-accent2));color:#1b1233;font-size:19px;font-weight:900;letter-spacing:.2px;text-transform:uppercase;box-shadow:inset 0 2px #fffc,0 5px 0 #00000059,0 14px 28px #00000066}
+.jsq .jsq-cer-cta:hover{filter:brightness(1.07)}
+.jsq .jsq-cer-cta>:last-child{margin-left:auto}
+.jsq-cer-actions-row{display:flex;flex-wrap:wrap;gap:8px}
+.jsq .jsq-cer-btn{flex:1 1 auto;min-height:48px;padding:0 13px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff26;font-size:13.5px;font-weight:800;color:#fff;gap:7px;white-space:nowrap}
+.jsq .jsq-cer-btn:hover{background:#ffffff22}
+.jsq-cer-btn:disabled{opacity:.65;cursor:default}
+
+.jsq .jsq-cer-foot{position:relative;z-index:2;flex:none;flex-wrap:wrap}
+.jsq-cer-foot span{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- Avatar editor inside the ceremony ---------- */
+.jsq-cer-edit-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:12px;background:#05040fde;backdrop-filter:blur(8px);animation:jsq-fade .2s ease-out}
+.jsq-cer-edit{width:min(96vw,680px);max-height:94vh;overflow:auto;padding:16px 16px 14px;border-radius:22px;background:linear-gradient(180deg,#1b173b,#100e24);border:1px solid #ffffff2b;box-shadow:0 30px 80px #00000a;scrollbar-color:#3a3a5c transparent}
+.jsq-cer-edit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.jsq-cer-edit-head small{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#ffda38}
+.jsq .jsq-cer-edit-head h2{display:block;margin:3px 0 0;font-size:20px;font-weight:850;letter-spacing:-.4px;color:#fff}
+.jsq .jsq-cer-edit-close{flex:none;width:44px;height:44px;border-radius:12px;background:#ffffff0e;border:1px solid #ffffff1f;color:#fff}
+.jsq-cer-edit .jsq-avstudio-options{max-height:min(46vh,420px)}
+@keyframes jsq-fade{from{opacity:0}}
+
+/* Reduced motion: no drift, no spin, everything readable and actionable as a static poster */
+.jsq-cer.still .jsq-cer-avatar,.jsq-cer.still .jsq-cer-title span,.jsq-cer.still .jsq-cer-headline,.jsq-cer.still .jsq-cer-kicker,.jsq-cer.still .jsq-cer-rankpill,.jsq-cer.still .jsq-cer-perfect,.jsq-cer.still .jsq-cer-winnerchip,.jsq-cer.still .jsq-cer-nameplate,.jsq-cer.still .jsq-cer-card,.jsq-cer.still .jsq-cer-quote,.jsq-cer.still .jsq-cer-actions,.jsq-cer.still .jsq-cer-orb,.jsq-cer.still .jsq-cer-rays{animation:none!important}
+.jsq-cer.still .jsq-cer-orb{display:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1040px){
+.jsq .jsq-cer-stage{grid-template-columns:minmax(0,1fr);width:min(100% - 24px,640px);gap:16px;padding-bottom:16px}
+.jsq-cer-panel{width:100%}
+.jsq .jsq-cer-avatar{width:clamp(220px,34vw,310px)}
+}
+@media(max-width:820px){
+.jsq-cer-sim{display:none}
+.jsq-cer-top-actions{margin-left:auto}
+}
+@media(max-width:620px){
+.jsq .jsq-cer-top{gap:8px;padding:10px 12px}
+.jsq .jsq-cer-brand{font-size:16px;gap:6px}
+.jsq .jsq-cer-brand svg{width:28px;height:26px}
+.jsq-cer-brand small{font-size:8px;letter-spacing:1.8px}
+.jsq .jsq-cer-topbtn{padding:0 11px;min-width:44px}
+.jsq-cer-topbtn span{display:none}
+.jsq .jsq-cer-stage{width:min(100% - 20px,560px);gap:14px;padding-top:2px}
+.jsq-cer-kicker{font-size:10px;letter-spacing:.4px;padding:5px 10px;gap:4px;white-space:normal;text-align:center;line-height:1.25}
+.jsq .jsq-cer-title{margin:8px 0 2px;padding:0}
+.jsq-cer-title span{font-size:clamp(46px,14.4vw,92px);letter-spacing:-.5px}
+.jsq-cer-headline{font-size:clamp(17px,4.8vw,24px);margin-top:2px}
+.jsq-cer-figure{padding-top:16px}
+.jsq-cer-halo{top:34px;width:min(360px,100%)}
+.jsq-cer-orb{display:none}
+.jsq-cer-rankpill,.jsq-cer-winnerchip,.jsq-cer-perfect{font-size:10.5px;padding:5px 9px;top:2px;gap:4px}
+.jsq-cer-winnerchip{padding:3px 9px 3px 4px}
+.jsq-cer-winnerchip-ava{width:24px;height:24px}
+.jsq-cer-winnerchip-ava svg{width:22px;height:22px}
+.jsq .jsq-cer-avatar{width:clamp(214px,60vw,290px)}
+.jsq-cer-nameplate{margin-top:-12px;padding:7px 20px 9px;border-radius:15px}
+.jsq-cer-nameplate strong{font-size:clamp(22px,6.4vw,30px)}
+.jsq-cer-nameplate-score{font-size:17px}
+.jsq-cer-stats{gap:6px;margin-top:12px}
+.jsq-cer-stats>div{padding:6px 3px 7px;border-radius:11px}
+.jsq-cer-stats small{font-size:8.5px;letter-spacing:.3px}
+.jsq-cer-stats strong{font-size:16px}
+.jsq-cer-subline{font-size:13px;margin-top:8px}
+.jsq-cer-panel{gap:9px}
+.jsq-cer-card{padding:11px 11px;border-radius:16px}
+.jsq-cer-moment{gap:10px}
+.jsq-cer-moment-icon{width:40px;height:40px;border-radius:12px}
+.jsq-cer-moment strong{font-size:15.5px}
+.jsq-cer-moment p{font-size:12px}
+.jsq .jsq-cer-card-head h2{font-size:14px}
+.jsq-cer-reward{padding:7px 2px 6px}
+.jsq-cer-reward strong{font-size:15px}
+.jsq-cer-standings li{grid-template-columns:24px 36px minmax(0,1fr) auto;gap:7px;padding:5px 6px 5px 5px}
+.jsq-cer-pos{width:24px;height:24px;font-size:12px}
+.jsq-cer-rowava,.jsq-cer-rowava svg{width:36px;height:36px}
+.jsq-cer-rowho strong{font-size:13px}
+.jsq-cer-rowho small{font-size:10px}
+.jsq-cer-rowpts{font-size:14.5px}
+.jsq-cer-quote p{font-size:13px}
+.jsq .jsq-cer-cta{min-height:56px;font-size:17.5px}
+.jsq .jsq-cer-btn{font-size:12.5px;padding:0 10px;gap:5px}
+.jsq .jsq-cer-foot{padding:6px 12px 12px;font-size:10.5px}
+.jsq-cer-edit{padding:13px 12px 12px;border-radius:18px}
+.jsq .jsq-cer-edit-head h2{font-size:17px}
+}
+@media(max-width:370px){
+.jsq-cer-card-head>span{display:none}
+.jsq-cer-reward small{font-size:8.5px;letter-spacing:0}
+.jsq-cer-reward strong{font-size:14px}
+.jsq-cer-rowho small{display:none}
+.jsq-cer-actions-row{gap:6px}
+.jsq .jsq-cer-btn{flex-basis:calc(50% - 3px);font-size:12px}
+}
+
+/* ---------- Online duel: server-authoritative results ---------- */
+.jsq-cer-sim--live{color:#c9ffe3;border-color:#61efa966;background:#61efa91c}
+.jsq-cer-dq{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#ff6b7a26;border:1px solid #ff6b7a66;color:#ffb3bd;font-style:normal;font-weight:900;font-size:9px;letter-spacing:.4px;text-transform:uppercase;vertical-align:1px}

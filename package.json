@@ -1,0 +1,49 @@
+{
+  "name": "jump-star-quiz-mobile-v1",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "play": "node scripts/serve-local.mjs",
+    "party": "node scripts/serve-local.mjs --lan",
+    "start": "expo start",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "export:web": "expo export --platform web && node scripts/relocate-web-export.mjs dist",
+    "build:local": "node scripts/build-local.mjs",
+    "check:web": "node scripts/check-web.mjs",
+    "check:next": "node scripts/check-next-edition.mjs",
+    "check:arcade": "node scripts/check-arcade.mjs",
+    "check:online": "node scripts/check-online.mjs"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~5.0.5",
+    "@expo/vector-icons": "^14.1.0",
+    "@fontsource-variable/nunito-sans": "^6.0.1",
+    "@fontsource/bangers": "^6.0.1",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "@supabase/supabase-js": "2.55.0",
+    "expo": "^53.0.0",
+    "expo-haptics": "~14.1.4",
+    "expo-linear-gradient": "~14.1.5",
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-native": "0.79.6",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-web": "^0.20.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@babel/plugin-transform-class-static-block": "^8.1.5",
+    "@types/react": "~19.0.10",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "playwright": "1.63.0",
+    "typescript": "~5.8.3"
+  }
+}

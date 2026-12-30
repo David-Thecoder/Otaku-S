@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Jump Star Quiz",
+    "slug": "jump-star-quiz",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.jumpstarquiz.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.jumpstarquiz.app"
+    }
+  }
+}

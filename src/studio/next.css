@@ -1,0 +1,28 @@
+.jsq-hoshi--alive .jsq-hoshi-eye{animation:hoshi-blink 5.3s infinite;transform-origin:center}
+@keyframes hoshi-blink{0%,44%,47%,100%{scale:1 1}45%,46%{scale:1 .12}}
+.jsq-hoshi--alive[data-mood=sad] .jsq-hoshi-eye{animation:none}
+.jsq-hoshi--alive.still *{animation:none!important;transition:none!important}
+.jsq .companion{display:flex;align-items:center;gap:20px;margin:0 0 20px;padding:10px 24px;background:linear-gradient(115deg,#292044,#17172c);border:1px solid #b395ff40;border-radius:24px}
+.companion .jsq-hoshi3d{flex-shrink:0;margin:-4px 0}
+.companion-copy{flex:1;min-width:0}
+.companion small{color:#ffdf63;text-transform:uppercase;font-size:11px;letter-spacing:1.2px}
+.companion strong{display:block;font-size:23px;font-weight:950;letter-spacing:-.6px}
+.companion p{margin:5px 0;color:#c9c4de;font-size:14px}
+.jsq .companion button{background:#a58bff1c;min-height:44px;border:1px solid #a68cff50;border-radius:14px;padding:0 14px;font-size:14px}
+.jsq .mode1 .jsq-poster,.jsq .mode2 .jsq-poster{inset:0;height:100%;width:100%;aspect-ratio:auto;background-image:url('/art/modes.png');background-size:auto 303%;mask-image:none}
+.jsq .mode1{--base:#760f52;--edge:#661342;--light:#bd1667}
+.jsq .mode1 .jsq-poster{background-position:68% 50%}
+.jsq .mode2 .jsq-poster{background-position:65% 100%}
+.jsq .mode1:before,.jsq .mode2:before{background:linear-gradient(0deg,var(--base),transparent 90%);mask-image:none}
+.jsq .mode1 strong,.jsq .mode2 strong{text-shadow:1px 3px #160e35,0 2px 10px #000}
+.subjects{margin:24px 0}
+.subjects h2 small{font:700 13px 'Nunito Sans',sans-serif;color:#aaa6c5;margin-left:auto;letter-spacing:0}
+.subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.jsq .subject{padding:17px 14px;gap:12px;border-radius:18px;background:#1e1b36;border:1px solid #38324f;justify-content:start;text-align:left;transition:translate .18s,border-color .18s}
+.jsq .subject:hover{translate:0 -3px;border-color:#a58bff}
+.subject>span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.subject small{color:#bbb5d0;font-size:12px}.subject b{font-size:16px;font-weight:950}
+.subject>i{font-style:normal;font-size:25px}
+@media(max-width:800px){.subject-grid{grid-template-columns:1fr 1fr}.jsq .companion{padding:10px 16px;gap:8px}.companion strong{font-size:19px}.companion>button{font-size:0!important;padding:0!important;min-width:42px}}
+@media(max-width:540px){.jsq .companion{border-radius:19px;padding:8px 10px}.companion strong{font-size:17px}.companion p{font-size:12px}.companion .jsq-hoshi3d{width:76px!important;height:85px!important}.subject-grid{gap:10px}.jsq .subject{padding:14px 12px}.subject b{font-size:14px}.subject small{font-size:11px}.subjects h2{font-size:19px}.subjects h2 small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.jsq-hoshi--alive *{animation:none!important}.jsq .subject{transition:none}}

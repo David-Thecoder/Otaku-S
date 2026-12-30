@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "jsx": "react-jsx", "module": "ESNext", "moduleResolution": "bundler", "noEmit": true, "skipLibCheck": true },
+  "include": ["App.tsx", "src/**/*.ts", "src/**/*.tsx"]
+}
