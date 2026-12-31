@@ -430,6 +430,8 @@ export function DuelAvatar({ spec, size = 96, pose = 'idle', className, label, d
       {/* Front hair sits under the eyes so lashes stay crisp */}
       {hairFront()}
 
+      <path d="M38 45 Q39 38 44 35" stroke="#fff" strokeOpacity=".25" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+      {pose==='victory'&&<path d="M40 64l-2 5m6-5-2 5m35-5-2 5m6-5-2 5" stroke="#fb6089" strokeWidth="1.4" opacity=".74" strokeLinecap="round"/>}
       {/* Blush */}
       <ellipse cx="42.5" cy="69.5" rx="5.4" ry="2.9" fill={skin.blush} opacity={0.5} />
       <ellipse cx="77.5" cy="69.5" rx="5.4" ry="2.9" fill={skin.blush} opacity={0.5} />
@@ -447,10 +449,12 @@ export function DuelAvatar({ spec, size = 96, pose = 'idle', className, label, d
         </g>
       )}
 
+      <g className="duel-eyes">
       {/* Eyes */}
       {eyeNode(49, -1)}
       {eyeNode(71, 1)}
 
+      </g>
       {/* Nose */}
       <path d="M60 64.5 Q61.8 66.6 59.6 68" fill="none" stroke={skin.shade} strokeWidth={1.9} strokeLinecap="round" />
 

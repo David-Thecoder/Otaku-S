@@ -7,13 +7,13 @@ import zipfile
 root = Path(__file__).resolve().parent.parent
 files = [
     "Jump-Star-Quiz.html", "Lancer-Jump-Star.cmd", "Soirée réseau.cmd", "Jouer.txt",
-    "README.md", "docs/NEXT-EDITION.md", "scripts/serve-local.mjs",
+    "README.md", "docs/NEXT-EDITION.md", "docs/ARCADE.md", "THIRD-PARTY-NOTICES.txt", "scripts/serve-local.mjs",
     "scripts/online-gateway.mjs", "supabase/functions/_shared/roomResults.ts",
     "src/features/demo/questions.ts", "src/features/demo/expertQuestions.ts",
     "src/features/quiz/difficulty.ts", "src/features/quiz/subjects.ts",
 ]
 files += [p.relative_to(root).as_posix() for p in (root / "web-local").rglob("*") if p.is_file()]
-output = root / "Jump-Star-Quiz-Next.zip"
+output = root / "Jump-Star-Quiz-Arcade.zip"
 with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
     for name in files:
         archive.write(root / name, name)

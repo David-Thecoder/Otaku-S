@@ -1,3 +1,4 @@
+import {makeInstallable} from './build-installable.mjs';
 import {build} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {readdirSync, readFileSync, cpSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
@@ -70,4 +71,5 @@ const portableHtml=readFileSync(out+'/index.html','utf8')
   .replace('<body>',()=>'<body>'+music)
   .replace('<script type="module" src="/app.js"></script>',()=>'<script>'+js+'</script>');
 writeFileSync('Jump-Star-Quiz.html',portableHtml);
+makeInstallable(out);
 

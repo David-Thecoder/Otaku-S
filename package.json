@@ -1,7 +1,7 @@
 {
   "name": "jump-star-quiz-mobile-v1",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "main": "index.js",
   "scripts": {
     "play": "node scripts/serve-local.mjs",
@@ -16,7 +16,9 @@
     "check:web": "node scripts/check-web.mjs",
     "check:next": "node scripts/check-next-edition.mjs",
     "check:arcade": "node scripts/check-arcade.mjs",
-    "check:online": "node scripts/check-online.mjs"
+    "check:online": "node scripts/check-online.mjs",
+    "check:lobby": "node scripts/check-arcade-lobby.mjs",
+    "check:install": "node scripts/check-install.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~5.0.5",

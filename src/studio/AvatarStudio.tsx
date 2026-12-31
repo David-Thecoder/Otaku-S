@@ -34,7 +34,7 @@ export function AvatarStudio({ initial, name, rankTitle, onSave, onClose, varian
   return (
     <div className={`jsq-avstudio jsq-avstudio--${variant}`}>
       <div className="jsq-avstudio-preview">
-        <div className="jsq-avstudio-stage" aria-live="polite">
+        <div className="jsq-avstudio-stage" key={JSON.stringify(draft)} aria-live="polite">
           <span className="jsq-avstudio-rays" aria-hidden="true" />
           <span className="jsq-avstudio-ring" aria-hidden="true" />
           <DuelAvatar spec={draft} size={166} pose="victory" className="jsq-avstudio-avatar" label={t(`Aperçu de l’avatar de ${name} en pose victoire`)} />
@@ -65,7 +65,7 @@ export function AvatarStudio({ initial, name, rankTitle, onSave, onClose, varian
                   {t(group.colors?.[index] ? (
                     <i className="jsq-av-dot" style={{ background: group.colors[index] }} aria-hidden="true" />
                   ) : (
-                    <i className="jsq-av-glyph" aria-hidden="true">{index + 1}</i>
+                    <span className="look-thumb" aria-hidden="true"><DuelAvatar spec={{...draft,[group.key]:index}} size={38} decorative/></span>
                   ))}
                   <span>{t(option)}</span>
                 </button>

@@ -1,6 +1,8 @@
 import {useLocale} from '../i18n/Locale';
 import {LanguagePicker} from '../i18n/Locale';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {MenuIcon} from './MenuIcon';
+
 import {Glyph,Modal} from './Primitives';
 import {Discovery,FrameShop} from './Discovery';
 import {MusicToggle,Soundtrack} from './Soundtrack';
@@ -27,6 +29,7 @@ import './language.css';
 import './juice.css';
 import './trail.css';
 import './guessLandscape.css';
+import './lobby.css';
 
 type Props = {
   screen: string;
@@ -75,7 +78,7 @@ export function Studio(props:Props) {
     gsap.registerPlugin(ScrollTrigger);
     const scroller=main.current;
     const ctx=gsap.context(()=>{
-      gsap.to('.jsq-cover',{yPercent:15,scale:1.07,ease:'none',scrollTrigger:{
+      if(scroller.clientWidth>700)gsap.to('.jsq-cover',{yPercent:15,scale:1.07,ease:'none',scrollTrigger:{
         scroller,trigger:'.jsq-rush',start:'top top',end:'bottom top',scrub:.3
       }});
       gsap.utils.toArray<HTMLElement>('.jsq-reveal').forEach(el=>{
@@ -89,9 +92,10 @@ export function Studio(props:Props) {
   const scroll=(id:string)=>{select('home');setScrollGoal(id)};
   const nav = [
     ['Accueil','home',home,()=>scroll('lobby')],
+    ['Jouer','pad',false,()=>scroll('play-modes')],
     ['Classement','trophy',screen.startsWith('leaderboard'),openRanks],
-    ['Village','chatbubbles',screen==='community',()=>select('community')],
-    ['Quêtes','compass',false,()=>scroll('quests')]
+    ['Village','chat',screen==='community',()=>select('community')],
+    ['Quêtes','quests',false,()=>scroll('quests')]
   ] as const;
   const unlocked=quests.filter(q=>q.progress>=q.target).length;
   const days=streakStatus.expired?0:streakStatus.current;
@@ -110,11 +114,11 @@ export function Studio(props:Props) {
         <span>{t("JUMP")}<span> {t("STAR")}</span><small>{t("QUIZ")}</small></span>
       </button>
       <nav aria-label={t("Navigation")}>{nav.map(([label,icon,current,fn])=>
-        <button key={label} aria-current={t(current?'page':undefined)} aria-label={t(label)} onClick={fn}>
-          <Glyph name={icon}/>{t(label)}{label==='Quêtes'&&quests.some(q=>!q.claimed&&q.progress>=q.target)&&<i/>}
+        <button key={label} className="cute" aria-current={t(current?'page':undefined)} aria-label={t(label)} onClick={fn}>
+          <MenuIcon name={icon} size={28}/>{t(label)}{label==='Quêtes'&&quests.some(q=>!q.claimed&&q.progress>=q.target)&&<i/>}
         </button>)}</nav>
       <div className="jsq-account">
-        <button onClick={()=>setModal('week')} aria-label={'Série de '+days+' jours'}><Glyph name="flame" color="#ff792b" size={23}/>{days}</button>
+        <button onClick={()=>setModal('week')} aria-label={'Série de '+days+' jours'}><MenuIcon name="fire" size={26}/>{days}</button>
         <button onClick={()=>setModal('shop')} aria-label={state.gems+' gemmes, cadres d’avatar'}><Glyph name="diamond" color="#59deff"/>{state.gems}</button>
         <LanguagePicker/>
         <MusicToggle/>
@@ -122,7 +126,7 @@ export function Studio(props:Props) {
           <span className="jsq-avatar-face"><DuelAvatar spec={state.avatar} size={40} decorative/></span>
           <b>{levelInfo.level}</b>
         </button>
-        <button className="square" onClick={openSettings} aria-label={t("Réglages")}><Glyph name="settings-outline" size={23}/></button>
+        <button className="square" onClick={openSettings} aria-label={t("Réglages")}><MenuIcon name="settings" size={25}/></button>
       </div>
     </div></header>}
     {home?<main ref={main}>
@@ -151,7 +155,7 @@ export function Studio(props:Props) {
         </section>}
         <div className="jsq-bottom" id="quests">
           <section className="jsq-card jsq-reveal">
-            <div className="jsq-line"><h2><Glyph name="compass" size={25} color="#ffcf32"/>{t("Quêtes du jour")}</h2>
+            <div className="jsq-line"><h2><MenuIcon name="quests" size={30}/>{t("Quêtes du jour")}</h2>
               <strong>{unlocked} / {quests.length}</strong></div>
             {quests.map((q,i)=><div key={q.id} className="jsq-task">
               <span><Glyph name={(['flash','sparkles','rocket'] as const)[i%3]} color={['#73cfff','#ff85b5','#bd9bff'][i%3]} size={24}/></span>
@@ -163,7 +167,7 @@ export function Studio(props:Props) {
             </div>)}
           </section>
           <section className="jsq-card jsq-reveal">
-            <div className="jsq-line"><h2><Glyph name="flame" color="#ff8129" size={26}/>{t("Ma série")}</h2><strong>{days} {t("jour")}{t(days>1?'s':'')}</strong></div>
+            <div className="jsq-line"><h2><MenuIcon name="fire" size={32}/>{t("Ma série")}</h2><strong>{days} {t("jour")}{t(days>1?'s':'')}</strong></div>
             <div className="jsq-week">{week.map(d=><div key={d.key} className={d.today?'today':''}>{t(d.label)}
               <b>{t(d.active?<Glyph name="flame" color="#ff9b28"/>:d.dateNumber)}</b></div>)}</div>
             <p>{t(streakStatus.activeToday?'Série validée pour aujourd’hui !':days?'Termine un quiz pour garder ta série.':'Termine ton premier quiz pour allumer la flamme.')}</p>

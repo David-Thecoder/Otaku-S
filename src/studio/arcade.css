@@ -13,7 +13,7 @@
 .jsq-cover,.jsq-rush:before{position:absolute;inset:0;z-index:-2;background:url('/art/nova.webp') 65% 44%/cover no-repeat}
 .jsq-rush:before{content:'';z-index:-1;background:linear-gradient(98deg,#10063766,#21105233 36%,transparent 55%),linear-gradient(0deg,#11072855,transparent 24%)}
 .feature-1 .jsq-cover{background-image:url('/art/comet.png')}
-.feature-2 .jsq-cover{background-image:url('/art/modes.png');background-position:top center;background-size:cover}
+.feature-2 .jsq-cover{background-image:url('/art/chill.webp');background-position:top center;background-size:cover}
 .feature-2:before,.feature-1:before{background:linear-gradient(92deg,#090629ef,#0d0b3980 40%,transparent 70%)}
 .jsq-hero-text{padding:36px 4.5% 44px;display:flex;align-items:flex-start;flex-direction:column;animation:pop .25s ease-out}
 .jsq-kicker,.jsq-kicker strong,.jsq time,.jsq-meta{display:flex;align-items:center;gap:8px}

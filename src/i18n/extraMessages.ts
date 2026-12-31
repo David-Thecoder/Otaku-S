@@ -1,4 +1,14 @@
 const rows = `
+Équipe prête|Players ready
+Changer de look|Change look
+Inviter par lien|Invite by link
+Lien du salon|Room link
+Salon|Room
+Jouer|Play
+Solo ou 2 à 6 · Un écran|Solo or 2–6 · One screen
+Tout miser ?|Go all in?
+Choisis ton univers|Choose your universe
+
 bonnes réponses sur 7.|correct answers out of 7.
 pour atteindre l’objectif de|to reach the goal of
 · niveau supérieur !|· level up!

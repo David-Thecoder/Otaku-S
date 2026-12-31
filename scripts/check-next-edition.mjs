@@ -118,7 +118,15 @@ try {
  await host.locator('.jsq-duelvs-diff button').filter({hasText:'Chaotic'}).click();
  await button(host,'Create room').click();
  const code=await host.locator('.jsq-online--lobby').getAttribute('data-code');
- await friend.locator('#jsq-online-code').fill(code);
+ await button(host,'Invite by link').click();
+ await host.waitForSelector('.jsq-online-codebox input');
+ assert.equal(await host.locator('.jsq-online-codebox input').inputValue(),new URL('?room='+code,gateway.url).href);
+ await friend.goto(gateway.url+'?room='+code);
+ await friend.getByLabel('Your nickname').fill('Mina');
+ await button(friend,'Create or join').click();
+ await friend.waitForSelector('.jsq-online--entry');
+ assert.equal(await friend.locator('#jsq-online-code').inputValue(),code);
+ await button(friend,'Change look').click();
  await button(friend,'Join room').click();
  for(const page of guests)await page.locator('.jsq-online-ready').click();
  await host.waitForFunction(()=>document.querySelectorAll('.jsq-online-seat[data-ready=true]').length===2);
@@ -129,6 +137,25 @@ try {
  }));
  assert.equal(await host.locator('.jsq-cer-title').getAttribute('aria-label'),'VICTORY!');
  await shots(friend,'english-private-room-result');
+ await shots(host,'english-host-victory');
+ for(const p of guests){
+   const totals=await p.locator('.score-car>strong').allTextContents();
+   assert.equal(totals.length,2);
+   assert.equal(new Set(await p.locator('.score-car svg').evaluateAll(ns=>ns.map(n=>n.dataset.avatar))).size,2);
+   await p.locator('.match-replay input').focus();
+   await p.keyboard.press('Home');
+   assert.deepEqual(await p.locator('.score-car>strong').allTextContents(),['0','0']);
+   await p.locator('.match-replay button').click();
+   await p.waitForFunction(()=>document.querySelector('.match-replay input').value==='1');
+   await p.locator('.match-replay button').click();
+   await p.locator('.match-replay input').focus();
+   await p.keyboard.press('End');
+   assert.deepEqual(await p.locator('.score-car>strong').allTextContents(),totals);
+   const downloading=p.waitForEvent('download',{timeout:5500});
+   await button(p,'My 9:16 card').click();
+   const card=await downloading;
+   await card.saveAs('docs/screenshots/arc-poster-'+(p===host?'win':'rematch')+'.png');
+ }
  for(const page of guests)await page.close();
  assert.deepEqual(errors,[]);
  console.log('FR/EN, persistence, all widths, expert quiz, mascot reactions, sensor fallback and flip controls passed.');

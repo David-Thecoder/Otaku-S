@@ -9,7 +9,7 @@
 .companion strong{display:block;font-size:23px;font-weight:950;letter-spacing:-.6px}
 .companion p{margin:5px 0;color:#c9c4de;font-size:14px}
 .jsq .companion button{background:#a58bff1c;min-height:44px;border:1px solid #a68cff50;border-radius:14px;padding:0 14px;font-size:14px}
-.jsq .mode1 .jsq-poster,.jsq .mode2 .jsq-poster{inset:0;height:100%;width:100%;aspect-ratio:auto;background-image:url('/art/modes.png');background-size:auto 303%;mask-image:none}
+
 .jsq .mode1{--base:#760f52;--edge:#661342;--light:#bd1667}
 .jsq .mode1 .jsq-poster{background-position:68% 50%}
 .jsq .mode2 .jsq-poster{background-position:65% 100%}

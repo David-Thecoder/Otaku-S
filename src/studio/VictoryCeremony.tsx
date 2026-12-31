@@ -1,3 +1,5 @@
+import {ResultPoster} from './ResultPoster';
+import {ChampionStage,MatchReplay} from './MatchStage';
 import {useLocale} from '../i18n/Locale';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
@@ -46,7 +48,7 @@ function themeFor(summary: DuelSummary): { key: 'victory' | 'podium' | 'defeat';
 }
 
 export function VictoryCeremony({ summary, standings, completion, ladder, avatar, reduceMotion, onRematch, onHome, onLeaderboard, mode = 'demo', online = null }: Props) {
-  const {t}=useLocale();
+  const {t,language}=useLocale();
 
   const retention = useRetention();
   const { notify, rank, state, updateAvatar } = retention;
@@ -186,7 +188,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
           <span>{t("JUMP STAR QUIZ")}<small>{t("DUEL EN LIGNE")}</small></span>
         </button>
         {onlineMode ? (
-          <span className="jsq-cer-sim jsq-cer-sim--live"><Ionicons name="cloud-done-outline" size={14} color="#9ff3c4" />{t("Duel en ligne · ")}{t(retention.player.isDemo?'classement privé':'classement officiel')}{t(online ? ` · Salon ${online.roomCode}` : '')}</span>
+          <span className="jsq-cer-sim jsq-cer-sim--live"><Ionicons name="cloud-done-outline" size={14} color="#9ff3c4" />{t("Duel en ligne")+" · "}{t(retention.player.isDemo?'classement privé':'classement officiel')}{online?' · '+t('Salon')+' '+online.roomCode:''}</span>
         ) : (
           <span className="jsq-cer-sim"><Ionicons name="cloud-offline-outline" size={14} color="#c8ccff" />{t("Simulation locale · rivaux simulés")}</span>
         )}
@@ -229,11 +231,13 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
             ) : summary.perfect ? (
               <span className="jsq-cer-perfect"><Ionicons name="diamond" size={14} color="#1b1233" />{t("Sans faute")}</span>
             ) : null}
-            <div className="jsq-cer-avatar-wrap">
+            <ChampionStage standings={standings} me={summary.me} still={reduceMotion}>
+              <div className="jsq-cer-avatar-wrap">
               <DuelAvatar spec={avatar} size={330} pose={theme.pose} className="jsq-cer-avatar" label={t(`Avatar de ${summary.me.name} en pose ${theme.pose === 'victory' ? 'victoire' : theme.pose === 'cheer' ? 'célébration' : 'revanche'}`)} />
             </div>
+            </ChampionStage>
             <div className="jsq-cer-nameplate">
-              <small>{t(summary.me.title)} {t("· Niv. ")}{summary.me.level}</small>
+              <small>{t(summary.me.title)} {"· "+t("Niv.")+" "}{summary.me.level}</small>
               <strong>{summary.me.name}</strong>
               <span className="jsq-cer-nameplate-score">{summary.me.total.toLocaleString('fr-FR')}<small> {t("pts")}</small></span>
             </div>
@@ -246,6 +250,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
             <div><small>{t("Meilleure question")}</small><strong>+{summary.bestRound?.totalPoints ?? 0}</strong></div>
           </div>
           <p className="jsq-cer-subline">{t(summary.subline)}</p>
+          {onlineMode&&<MatchReplay standings={standings} still={reduceMotion}/>}
         </section>
 
         <aside className="jsq-cer-panel" aria-label={t("Résumé du duel")}>
@@ -266,7 +271,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
             {onlineMode ? (
               <div className="jsq-cer-reward-grid">
                 <div className="jsq-cer-reward"><small>{t("XP gagné")}</small><strong>{t(xpGain === null ? '—' : `+${xpGain}`)}</strong></div>
-                <div className="jsq-cer-reward"><small>{t("Niveau")}</small><strong>{t(onlineProgress ? `Niv. ${onlineProgress.levelAfter}` : '—')}</strong></div>
+                <div className="jsq-cer-reward"><small>{t("Niveau")}</small><strong>{onlineProgress ? t('Niv.')+' '+onlineProgress.levelAfter : '—'}</strong></div>
                 <div className="jsq-cer-reward"><small>{t("Série")}</small><strong>{t(onlineProgress?.streakCurrent != null ? `${onlineProgress.streakCurrent} j` : '—')}</strong></div>
                 <div className="jsq-cer-reward"><small>{t("Place")}</small><strong>#{summary.rank}</strong></div>
               </div>
@@ -283,7 +288,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
                 <div className="jsq-cer-ladder-head">
                   <span className="jsq-cer-tier" style={{ '--tier': '#8ff7c4' } as CSSProperties}>
                     <Ionicons name="people" size={15} color="#8ff7c4" />
-                    {t("Salon ")}{online?.roomCode ?? '—'} · {difficultyLabel(summary.difficulty)}
+                    {t("Salon")+" "}{online?.roomCode ?? '—'} · {t(difficultyLabel(summary.difficulty))}
                   </span>
                   <b className="is-up">{t(retention.player.isDemo?'Classement du salon':'Classement officiel')}</b>
                 </div>
@@ -335,7 +340,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
           <section className="jsq-cer-card jsq-cer-standings">
             <div className="jsq-cer-card-head">
               <h2><Ionicons name="podium" size={18} color="var(--cer-accent)" />{t("Classement du duel")}</h2>
-              <span>{summary.totalPlayers} {t("joueur")}{t(summary.totalPlayers > 1 ? 's' : '')}</span>
+              <span>{summary.totalPlayers} {language==="en"?"player":"joueur"}{t(summary.totalPlayers > 1 ? 's' : '')}</span>
             </div>
             <ol>
               {standings.map(entry => (
@@ -345,7 +350,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
                     <DuelAvatar spec={t(entry.isMe ? avatar : entry.avatar)} size={40} pose={entry.rank === 1 ? 'victory' : 'idle'} decorative />
                   </span>
                   <span className="jsq-cer-rowho">
-                    <strong>{entry.name}{t(entry.isMe ? ' · toi' : '')}</strong>
+                    <strong>{entry.name}{entry.isMe ? language==='fr'?' · toi':' · you':''}</strong>
                     <small>{entry.correct}/{entry.rounds.length} {t("bonnes réponses · série ×")}{entry.bestStreak}{entry.isOfficial === false ? <em className="jsq-cer-dq">{t("Score non officiel")}</em> : null}</small>
                   </span>
                   <span className="jsq-cer-rowpts">{entry.total.toLocaleString('fr-FR')}<small>{t("pts")}</small></span>
@@ -370,6 +375,7 @@ export function VictoryCeremony({ summary, standings, completion, ladder, avatar
               <Ionicons name={onlineMode && online && !online.isHost ? 'people' : 'refresh'} size={21} color="#1b1233" />{t(rematchLabel)}<Ionicons name="arrow-forward" size={20} color="#1b1233" />
             </button>
             <div className="jsq-cer-actions-row">
+              <ResultPoster me={summary.me} total={standings.length} live={onlineMode}/>
               <button type="button" className="jsq-cer-btn" onClick={() => void handleShare()} disabled={sharing} aria-label={t("Partager le résultat du duel")}>
                 <Ionicons name="share-social" size={17} color="#ffffff" />{t(sharing ? 'Préparation…' : 'Partager')}
               </button>

@@ -1,5 +1,9 @@
 JUMP STAR QUIZ
 
+Dans Jouer, choisis Star Break et le nombre de joueurs, de 1 à 6. Chaque bonne réponse double la mise suivante. Encaisse après une bonne réponse pour garder tes points. Sans chrono, les joueurs peuvent débattre. Choisis le français ou l’anglais dans le menu.
+
+En réseau, choisis Salon privé puis En réseau. Le code et le lien du salon sont disponibles dans la salle d’attente. Après la partie, utilise Revoir pour dérouler la course aux points et Ma carte 9:16 pour télécharger ta photo de résultat.
+
 Pour jouer seul ou sur un seul écran, ouvre Jump-Star-Quiz.html.
 La musique démarre après ta première interaction. Les notes dans la barre du haut la coupent. Tu peux aussi régler le volume et les sons dans les réglages.
 

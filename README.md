@@ -1,6 +1,21 @@
-# Jump Star Quiz
+# Jump Star Quiz · Arcade
 
-## Nouvelle édition
+[**Jeu autonome / Play offline**](https://github.com/David-Thecoder/Otaku-S/raw/refs/heads/main/Jump-Star-Quiz.html) · [**Édition réseau / Party ZIP**](https://github.com/David-Thecoder/Otaku-S/raw/refs/heads/main/Jump-Star-Quiz-Arcade.zip) · [**Gameplay · 9:16**](https://github.com/David-Thecoder/Otaku-S/raw/refs/heads/main/docs/Star-Break-Preview.webm)
+
+Télécharge le HTML et ouvre-le dans Chrome ou Edge. Pour une partie sur plusieurs appareils, extrais le ZIP et lance **Soirée réseau.cmd** sur le PC hôte avec Node.js 24. Invite tes amis avec le lien ou le code du salon.
+
+Download and open the HTML for offline play. For a private match, extract the ZIP on the host, install Node.js 24 and run `npm run party`. The launcher prints the address for other devices on the same network. For source builds run `npm ci`, `npm run build:local`, then `npm run play`.
+
+**Star Break** · Joue en solo ou de 2 à 6 sur un écran. Encaisse tes points après une bonne réponse ou risque le double, jusqu’à 3 200. Après un duel en salon, retrouve ton avatar sur le podium, rejoue la course aux points et enregistre ta carte de résultat.
+
+[Arcade rules, install and checks](docs/ARCADE.md) · [Previous edition](docs/NEXT-EDITION.md) · [Animated icon credits](THIRD-PARTY-NOTICES.txt)
+
+![Jump Star Quiz](docs/arcade/home.png)
+
+![The game menu on a phone](docs/arcade/phone.png) ![Result card](docs/arcade/win.png)
+
+## Édition précédente
+
 
 Le français et l’anglais sont disponibles dans l’en-tête et les réglages. Le catalogue compte 218 questions, dont 36 adaptations du document fourni pour Hyper difficile, Ultra et Chaotic. Hoshi retrouve sa forme 2D. L’Ascension ajoute trois étapes et trois vies. Guess Up propose l’inclinaison du téléphone et un affichage paysage compact. [Détails et limites de vérification](docs/NEXT-EDITION.md).
 

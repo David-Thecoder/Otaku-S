@@ -1,6 +1,7 @@
 import {useLocale} from '../i18n/Locale';
 import React, {useState} from 'react';
 import {motion} from 'framer-motion';
+import {MenuIcon} from './MenuIcon';
 import {Glyph,Modal} from './Primitives';
 import {HoshiStage} from './HoshiStage';
 import {DuelAvatar} from './DuelAvatar';
@@ -45,8 +46,8 @@ function SoloPicker({close,play,official,initialTopic='all'}:{close:()=>void;pla
   const missed=missedCards(library,journalFor(state).history);
   return <Modal title={t("Quiz solo")} close={close}>
     <div className="arc-toggle">
-      <button aria-pressed={chill} onClick={()=>setChill(true)}><Glyph name="cafe"/>{t("Chill")}</button>
-      <button aria-pressed={!chill} onClick={()=>setChill(false)}><Glyph name="timer"/>{t("Chrono")}</button>
+      <button aria-pressed={chill} onClick={()=>setChill(true)}><MenuIcon name="heart" size={25}/>{t("Chill")}</button>
+      <button aria-pressed={!chill} onClick={()=>setChill(false)}><MenuIcon name="clock" size={25}/>{t("Chrono")}</button>
     </div>
     <div className="arc-topics">{(Object.keys(topics) as Topic[]).map(id=>
         <button key={id} aria-pressed={topic===id} onClick={()=>setTopic(id)}>{t(topics[id])}</button>)}</div>
@@ -54,7 +55,7 @@ function SoloPicker({close,play,official,initialTopic='all'}:{close:()=>void;pla
       <p>{t("5 questions sans chrono. Le niveau s’adapte à tes dernières réponses dans cet univers.")}</p>
     </> : <>
       <p>{Math.min(10,library.filter(c=>c.difficulty===level&&(topic==='all'||topicOf(c)===topic)).length)} {t("questions · 30 s chacune · ")}{t(player.isDemo?'Score local':'Score officiel')}</p>
-      {levels.map(([id,label,points,icon])=><button key={id} aria-label={label+' · '+points+' pts par réponse'} aria-pressed={id===level} className="jsq-option" onClick={()=>setLevel(id)}>
+      {levels.map(([id,label,points,icon])=><button key={id} aria-label={t(label)+' · '+points+' '+t('pts par réponse')} aria-pressed={id===level} className="jsq-option" onClick={()=>setLevel(id)}>
         <Glyph name={icon}/><b>{t(label)}</b><span>{points} {t("pts / réponse")}</span></button>)}
     </>}
     {!chill&&library.filter(c=>c.difficulty===level&&(topic==='all'||topicOf(c)===topic)).length<5&&<p role="status">{t("Ce palier sera disponible quand cet univers aura cinq questions validées.")}</p>}
@@ -88,7 +89,7 @@ export function FrameShop({close}:{close:()=>void}) {
 }
 
 export function Discovery({play,official,party,friends,duel,gift,league}:Props) {
-  const {t}=useLocale();
+  const {t,language}=useLocale();
 
   const {player,reduceMotion,state,dailyReward,streakStatus}=useRetention();
   const [pick,setPick]=useState(false);
@@ -117,7 +118,7 @@ export function Discovery({play,official,party,friends,duel,gift,league}:Props) 
   ];
   const hero=banners[slide];
   const go=(index:number)=>{feedbackTap();setSlide((index+banners.length)%banners.length)};
-  const endDate=event.end.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  const endDate=event.end.toLocaleDateString(language==='fr'?'fr-FR':'en-US',{day:'numeric',month:'short'});
   return <>
     <section className="companion">
       <HoshiStage mood={greeting?'hype':streakStatus.activeToday?'happy':'chill'} size={108} mobileSize={86} reduced={reduceMotion} reactKey={poke}/>
@@ -142,26 +143,31 @@ export function Discovery({play,official,party,friends,duel,gift,league}:Props) 
       <div className="arc-switch"><button aria-label={t("Précédent")} onClick={()=>go(slide-1)}><Glyph name="chevron-back"/></button>
       <button aria-label={t("Suivant")} onClick={()=>go(slide+1)}><Glyph name="chevron-forward"/></button></div>
     </section>
-    <section className="subjects" aria-label={t("Univers de quiz")}>
-      <h2><Glyph name="planet" color="#bca3ff"/>{t("Choisis ton univers ")}<small>{t("Le sujet du quiz")}</small></h2>
+    <section className="subjects" id="universes" aria-label={t("Univers de quiz")}>
+      <h2><MenuIcon name="globe" size={32}/>{t("Choisis ton univers ")}<small>{t("Le sujet du quiz")}</small></h2>
       <div className="subject-grid">{(['anime','games','screen','pop'] as const).map((id,i)=>
-        <button className={'subject subject-'+id} key={id} onClick={()=>{setSubject(id);setPick(true)}}>
-          <i aria-hidden="true">{['✦','▧','◈','★'][i]}</i><span><b>{t(topics[id])}</b><small>{library.filter(c=>topicOf(c)===id).length} {t("questions")}</small></span><Glyph name="chevron-forward" size={15}/>
+        <button className={'subject cute subject-'+id} key={id} onClick={()=>{setSubject(id);setPick(true)}}>
+          <MenuIcon name={(['ramen','pad','popcorn','television'] as const)[i]} size={42}/><span><b>{t(topics[id])}</b><small>{library.filter(c=>topicOf(c)===id).length} {t("questions")}</small></span><span className="subject-go"><Glyph name="chevron-forward" size={15}/></span>
         </button>)}</div>
     </section>
-    <section className="jsq-modes">
-      <div className="jsq-line"><h2><Glyph name="game-controller" color="#ffda38" size={28}/>{t("Modes de jeu")}</h2>
+    <section id="play-modes" className="jsq-modes">
+      <div className="jsq-line"><h2><MenuIcon name="pad" size={34}/>{t("Modes de jeu")}</h2>
       <button className="arc-help" onClick={()=>setHelp(true)}><Glyph name="help-circle-outline" size={18}/>{t("Comment jouer ?")}</button></div>
       <div className="jsq-grid">{modes.map(([title,sub,id,action,aria])=>
         <motion.button key={id} className={'jsq-mode '+id} aria-label={t(aria)}
           whileHover={t(reduceMotion?{}:{y:-5})} whileTap={{scale:.97}} onClick={action}>
-          <span className="jsq-poster"/>
+          <span className="jsq-poster" aria-hidden="true"/>
           <span className="jsq-label"><strong>{t(title)}</strong><span>{t(sub)}</span></span>
-          <span className="jsq-arrow"><Glyph name="chevron-forward" size={18}/></span>
+          
         </motion.button>)}</div>
     </section>
+    <button className="break-invite cute" onClick={()=>play({kind:'break'})}>
+      <MenuIcon name="sparkle" size={52}/>
+      <span><strong>Star Break</strong><small>{t('Solo ou 2 à 6 · Un écran')}</small></span>
+      <b>{t('Tout miser ?')}</b><Glyph name="arrow-forward"/>
+    </button>
     <button className="trail-invite" onClick={()=>play({kind:'expedition',topic:'all'})}>
-      <span className="trail-invite-badge"><Glyph name="trail-sign" size={28}/></span>
+      <span className="trail-invite-badge"><MenuIcon name="potion" size={38}/></span>
       <span><small>{t('Nouveau · aventure solo')}</small><strong>{t('Ascension')}</strong><span>{t('3 étapes · 3 vies · à ton rythme')}</span></span>
       <span className="trail-mini" aria-hidden="true">1 ─ 2 ─ ★</span><Glyph name="arrow-forward"/>
     </button>
@@ -172,17 +178,17 @@ export function Discovery({play,official,party,friends,duel,gift,league}:Props) 
           <span>{t(first?'3 questions guidées':missed?missed+' à revoir · sans chrono':'5 questions à ton niveau')}</span></span><Glyph name="chevron-forward"/>
       </button>
       <button className="arc-event" onClick={()=>play({kind:'event',event})}>
-        <span className="arc-burst"><Glyph name="trophy" size={40}/></span>
+        <span className="arc-burst"><MenuIcon name="trophy" size={46}/></span>
         <span><small>{t("Festival · jusqu’au ")}{endDate}</small><strong>{t(event.title)}</strong>
           <span>{t(best>=eventGoal?'Récompense obtenue':eventGoal+'/7 pour '+eventReward+' ◆')}{t(best?' · Record '+best+'/7':'')}</span></span><Glyph name="chevron-forward"/>
       </button>
       <button className="arc-gift" aria-label={t("Bonus quotidien")} onClick={gift}>
-        <span className="arc-burst"><Glyph name={dailyReward.canClaim?'gift':'checkmark-circle'} size={40}/></span>
+        <span className="arc-burst"><MenuIcon name={dailyReward.canClaim?"vault":"calendar"} size={46}/></span>
         <span><small>{t("Jour ")}{dailyReward.activeIndex+1}</small><strong>{t("Bonus quotidien")}</strong>
           <span>{t(dailyReward.canClaim?'Cadeau disponible':'Reçu · à demain !')}</span></span><Glyph name="chevron-forward"/>
       </button>
     </div>
-    {pick&&<SoloPicker initialTopic={t(subject)} close={()=>setPick(false)} play={play} official={official}/>}
+    {pick&&<SoloPicker initialTopic={subject} close={()=>setPick(false)} play={play} official={official}/>}
     {help&&<Modal title={t("Comment jouer ?")} close={()=>setHelp(false)}>
       <p>{t("Choisis l’une des quatre réponses. Hoshi t’explique la solution après chaque essai.")}</p>
       <p><b>{t("Chill")}</b> {t("· Prends ton temps. Chaque erreur rejoint ta liste de révision.")}</p>

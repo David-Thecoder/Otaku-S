@@ -10,6 +10,7 @@ export const topics = {
 export type Topic = keyof typeof topics;
 export type History = Record<string, { last: number; hits: number; missed: boolean }>;
 export type Run =
+  | { kind:'break' }
   | { kind: 'intro' } | { kind: 'review' } | { kind: 'daily' }
   | { kind: 'chill'; topic: Topic }
   | { kind: 'expedition'; topic:Topic }
@@ -18,6 +19,7 @@ export type Run =
   | { kind: 'couch'; names: [string, string] };
 
 export const titles = {
+  break:'Star Break',
   expedition:'Ascension', intro: 'Premiers pas', daily: 'Otaku Rush', chill: 'Quiz chill', solo: 'Quiz solo',
   review: 'Seconde chance', event: 'Festival', couch: 'Face-à-face'
 };

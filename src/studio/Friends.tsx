@@ -1,5 +1,6 @@
 import {useLocale} from '../i18n/Locale';
 import React,{useState} from 'react';
+import {inviteCode} from '../features/rooms/invite';
 import {enterGuest, supportsGuests, type Guest} from '../features/rooms/guest';
 import {useRetention} from '../features/retention/RetentionProvider';
 import {Glyph} from './Primitives';
@@ -10,7 +11,7 @@ export function Friends({start,online,exit}:{
   const {t}=useLocale();
 
   const {state,player}=useRetention();
-  const [shared,setShared]=useState(true);
+  const [shared,setShared]=useState(()=>!inviteCode());
   const [one,setOne]=useState(state.profile.name);
   const [two,setTwo]=useState('Joueur 2');
   const [busy,setBusy]=useState(false);

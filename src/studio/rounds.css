@@ -81,7 +81,7 @@
   .jsq-rush h1{font-size:clamp(46px,13.6vw,70px);margin:0 0 13px}
   .jsq-rush{min-height:clamp(310px,82vw,370px);align-items:flex-end;border-radius:20px}
   .jsq-cover{background-size:auto 78%;background-position:77% top}
-  .feature-2 .jsq-cover{background-size:auto 255%;background-position:80% top}
+  
   .jsq-rush:before{background:linear-gradient(0deg,#140930 3%,#140933cb 30%,transparent 64%),linear-gradient(60deg,#140b3866,transparent 65%)}
   .jsq-kicker{position:absolute;top:15px;left:14px;flex-direction:column;gap:6px;align-items:flex-start}
   .jsq-kicker strong{font-size:10px;letter-spacing:.65px;padding:5px 8px}

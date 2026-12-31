@@ -1,6 +1,8 @@
 import {useLocale} from '../i18n/Locale';
 import {quizSubjects,type QuizSubject} from '../features/quiz/subjects';
 import {difficultyIds,difficulties} from '../features/quiz/difficulty';
+import {inviteCode,inviteURL,clearInvite} from '../features/rooms/invite';
+import {shareText} from '../lib/share';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -58,7 +60,9 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
   const [quizSessionId, setQuizSessionId] = useState<string | null>(null);
   const [quizKey, setQuizKey] = useState(0);
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
-  const [codeInput, setCodeInput] = useState('');
+  const [codeInput, setCodeInput] = useState(inviteCode);
+  const [showInvite,setShowInvite]=useState(false);
+  const [roomLook,setRoomLook]=useState<DuelAvatarSpec>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [syncIssue, setSyncIssue] = useState(false);
@@ -68,13 +72,14 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
   const [subject,setSubject]=useState<QuizSubject>('all');
   const meId = guest?.id ?? player.id;
   const meName = guest?.name ?? state.profile.name;
-  const avatar: DuelAvatarSpec = state.avatar;
+  const avatar: DuelAvatarSpec = roomLook??state.avatar;
 
   // Push the current avatar as soon as the arena opens so the first lobby already shows the real look.
   useEffect(() => { void saveMyAvatar(avatar).catch(() => undefined); }, []);
 
   const clearRound = useCallback(() => {
     settledRef.current = false;
+    setShowInvite(false);
     setResults(null);
     setCeremony(null);
     setMyFinish(null);
@@ -90,6 +95,7 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
     try {
       await saveMyAvatar(avatar).catch(() => undefined);
       const { room: created } = await createRoom(difficulty,subject);
+      clearInvite();
       feedbackTap();
       clearRound();
       setRoom(created);
@@ -106,6 +112,7 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
     try {
       await saveMyAvatar(avatar).catch(() => undefined);
       const { room: joined } = await joinRoom(code);
+      clearInvite();
       feedbackTap();
       clearRound();
       setRoom(joined);
@@ -291,7 +298,7 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
           standings={ceremony.standings}
           completion={null}
           ladder={null}
-          avatar={avatar}
+          avatar={guest?ceremony.summary.me.avatar:avatar}
           reduceMotion={reduceMotion}
           mode="online"
           online={ceremony.meta}
@@ -393,11 +400,20 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
               <span>{t("Code du salon")}</span>
               <strong className="jsq-online-code" aria-label={t(`Code du salon ${room.code.split('').join(' ')}`)}>{room.code}</strong>
               <button type="button" className="jsq-online-copy" onClick={() => void handleCopyCode()} aria-label={t("Copier le code du salon")}><Ionicons name="copy-outline" size={16} color="#ffffff" />{t("Copier")}</button>
+              <button className="jsq-online-copy" onClick={async()=>{
+                const outcome=await shareText(inviteURL(room.code));
+                setShowInvite(outcome!=='shared');
+              }}><Ionicons name="share-social" size={16}/>{t('Inviter par lien')}</button>
+              {showInvite&&<input readOnly value={inviteURL(room.code)} onFocus={e=>e.target.select()} aria-label={t("Lien du salon")}/>}
             </div>
           </header>
 
           {error ? <p className="jsq-online-error" role="alert"><Ionicons name="alert-circle" size={16} color="#ff9aa8" />{error}<button type="button" className="jsq-online-error-x" onClick={() => setError(null)} aria-label={t("Masquer l’erreur")}><Ionicons name="close" size={15} color="#ffb3bd" /></button></p> : null}
 
+          <div className="lobby-sync" aria-live="polite">
+            <span>{t("Équipe prête")} · {joined.filter(p=>p.is_ready).length}/{joined.length}</span>
+            <progress max={joined.length} value={joined.filter(p=>p.is_ready).length} aria-label={t("Équipe prête")}/>
+          </div>
           <ul className="jsq-online-roster" aria-label={t("Joueurs du salon")}>
             {joined.map(participant => {
               const isMe = participant.user_id === meId;
@@ -407,7 +423,7 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
                   <span className="jsq-online-seat-ava"><DuelAvatar spec={spec} size={74} pose={participant.is_ready ? 'happy' : 'idle'} label={t(`Avatar de ${participant.username}`)} /></span>
                   <strong>{participant.username}{t(isMe ? ' · toi' : '')}</strong>
                   <small>{t(participant.user_id === room.host_user_id ? 'Hôte du salon' : 'Challenger')}</small>
-                  <em className={participant.is_ready ? 'is-ready' : ''}>{participant.is_ready ? <><Ionicons name="checkmark-circle" size={13} color="#61efa9" />{t("Prêt·e")}</> : 'En attente'}</em>
+                  <em className={participant.is_ready ? 'is-ready' : ''}>{participant.is_ready ? <><Ionicons name="checkmark-circle" size={13} color="#61efa9" />{t("Prêt·e")}</> : t('En attente')}</em>
                 </li>
               );
             })}
@@ -473,6 +489,13 @@ export function OnlineDuel({ guest, onExit, onHome, onOpenLeaderboard }: Props) 
           <p>{t("Chaque joueur a 30 secondes par question. Retrouvez vos avatars et le classement à la fin de la manche.")}</p>
         </header>
         {error ? <p className="jsq-online-error" role="alert"><Ionicons name="alert-circle" size={16} color="#ff9aa8" />{error}<button type="button" className="jsq-online-error-x" onClick={() => setError(null)} aria-label={t("Masquer l’erreur")}><Ionicons name="close" size={15} color="#ffb3bd" /></button></p> : null}
+        {guest&&<div className="arena-look">
+          <DuelAvatar spec={avatar} size={68} pose="happy" decorative/>
+          <strong>{meName}</strong>
+          <button className="jsq-online-copy" disabled={busy} onClick={()=>{feedbackTap();setRoomLook(avatarSpecFor('party-'+meName+'-'+Date.now()))}}>
+            <Ionicons name="shuffle" size={18}/>{t('Changer de look')}
+          </button>
+        </div>}
         <div className="jsq-online-entry-grid">
           <section className="jsq-online-card" aria-labelledby="jsq-online-create-title">
             <h2 id="jsq-online-create-title"><Ionicons name="add-circle" size={20} color="#ffda38" />{t("Créer un salon")}</h2>

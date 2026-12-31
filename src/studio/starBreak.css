@@ -1,0 +1,88 @@
+.jsq .break-screen{
+  --glow:#9b74ff;
+  flex:1;position:relative;overflow:auto;display:flex;flex-direction:column;align-items:center;
+  padding:clamp(22px,5vh,54px) clamp(14px,5vw,52px);text-align:center;gap:16px;
+  background:radial-gradient(ellipse at 50% 25%,#4d2881,transparent 65%),#100f27;
+  scrollbar-width:thin
+}
+.jsq .break-screen>*{flex-shrink:0;max-width:100%}
+.jsq .break-screen>:first-child+*{margin-top:auto}
+.jsq .break-screen>:last-child{margin-bottom:auto}
+.jsq .break-close{position:absolute;right:6px;top:5px}
+.jsq .break-screen h1{font:clamp(44px,8vw,72px)/1 var(--display);color:#ffdd39;transform:rotate(-4deg);text-shadow:2px 5px #211147;letter-spacing:1px;margin:0;overflow-wrap:anywhere}
+.jsq .break-screen p{margin:0;line-height:1.45;color:#e5dafa;max-width:min(100%,490px)}
+.jsq .break-screen h2{font:900 clamp(19px,3.5vw,26px)/1.2 'Nunito Sans',sans-serif;overflow-wrap:anywhere;display:block;margin:0}
+.break-ladder,.break-choice{display:flex;width:100%;gap:6px;max-width:min(100%,510px)!important}
+.break-ladder b{flex:1;min-width:0;border:1px solid #baaaff47;padding:8px 1px;border-radius:8px;background:#10092580;font-size:clamp(12px,3vw,17px);color:#deccff}
+.break-ladder b[data-won=true]{color:#113932;background:#61efa9}
+.break-ladder b[aria-current]{color:#140c32;background:#ffdf39;box-shadow:0 0 18px #ffce4e66;transform:translateY(-4px)}
+.jsq .break-choice button{flex:1;min-width:0;border:1px solid #c4baff55;min-height:45px;background:#16122d;border-radius:12px;font-size:14px}
+.jsq .break-choice button[aria-pressed=true]{background:#975dfb;border-color:#e3c5ff}
+.break-names,.break-options{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,510px)}
+.break-names input{width:100%;min-width:0;padding:10px 12px;font:inherit;border-radius:12px;border:1px solid #948ddc;background:#141129}
+.break-names input:only-child{grid-column:1/-1}
+.break-names input::placeholder{color:#bbb6d9}
+.jsq .break-options button,.jsq .break-risk{padding:14px;text-align:left;border-radius:16px;min-height:64px;background:#342861;box-shadow:0 4px #130b30;border:1px solid #9282d055;font-weight:850}
+.jsq .break-options button{justify-content:flex-start;overflow-wrap:anywhere}
+.jsq .break-options button:hover{background:#5830b5}
+.jsq .break-options b{padding:5px 9px;background:#13113266;border-radius:8px;color:#ffda49}
+.jsq .break-risk{background:#ab2159;border-color:#ff759e;min-height:52px}
+.jsq .break-screen .jsq-primary{margin-top:4px;min-height:52px}
+.break-final{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,490px)}
+.break-final>div{display:flex;justify-content:space-between;width:100%;gap:14px;background:#181337;border-radius:16px;padding:12px}
+.break-final>div b{overflow-wrap:anywhere;min-width:0}
+.break-final>div strong{white-space:nowrap}
+.break-final>div[data-winner=true]{color:#ffe059;border:1px solid #ffaa44}
+@media(max-width:500px){
+ .break-options{grid-template-columns:1fr}
+ .jsq .break-options button{min-height:53px;padding:9px 13px}
+ .jsq .break-screen{gap:13px}
+ .break-choice button:first-child{flex:1.45}
+}
+@media(prefers-reduced-motion:no-preference){
+ .jsq:not(.quiet) .break-screen[data-break=decision] h1{animation:break-slam .45s cubic-bezier(.2,1.35,.4,1)}
+ @keyframes break-slam{from{opacity:0;transform:perspective(500px) translateZ(90px) rotateX(-26deg) rotate(-10deg)}}
+}
+
+.break-champ{position:relative;filter:drop-shadow(0 8px 0 #120621)}
+.break-champ .menu-icon{position:absolute;top:0;right:-8px;rotate:14deg}
+.jsq .break-screen[data-break=playing] h2:last-of-type{width:min(100%,580px)}
+.jsq .break-screen .break-ladder{perspective:480px}
+.jsq .break-screen .break-ladder b[data-won=true]{box-shadow:0 4px #27755e}
+.jsq .break-screen .break-ladder b[aria-current]{box-shadow:0 4px #a4682a,0 0 18px #ffce4e66}
+@media(prefers-reduced-motion:no-preference){
+ .jsq:not(.quiet) [data-break=decision] .break-ladder b[data-won=true]:has(+b[aria-current]){animation:bank-flip .55s ease-out both}
+ @keyframes bank-flip{from{transform:rotateX(-105deg) translateZ(24px)}}
+}
+
+.break-lead{padding:5px 12px;border-radius:10px;color:#ffe678;background:#150d32aa}
+.break-screen h1,.break-screen h2,.break-final b{max-width:100%;overflow-wrap:anywhere}
+.jsq .break-screen .break-options button{color:#fff;min-width:0}
+.jsq .break-screen[data-break=decision] .break-risk{max-width:min(100%,410px);text-align:center}
+.jsq .break-screen .break-choice button{min-height:44px}
+@media(max-height:700px){.jsq .break-screen{gap:10px;padding-top:18px}.jsq .break-screen .jsq-hoshi3d{width:90px!important;height:104px!important}}
+
+.jsq .break-champ{display:inline-flex;justify-content:center;background:radial-gradient(circle,#c589ff7a,transparent 70%);box-shadow:none}
+.jsq .break-final .break-champ{width:200px;padding:0;justify-content:center;background-color:transparent}
+.break-final>small{color:#74ffcf}
+.jsq .break-screen .break-timer{width:min(100%,510px);height:9px;border-radius:8px;overflow:hidden;background:#0c0924}
+.break-timer i{display:block;height:100%;transform-origin:left;border-radius:8px}
+.break-stakes{display:flex;gap:10px;align-items:center}
+.break-stakes[data-danger=true]{color:#ff8798}
+.break-stakes[data-danger=true] .menu-icon{filter:drop-shadow(0 0 15px #ff5577)}
+.jsq .break-screen[data-break=playing] h2:last-of-type{font-weight:950;text-wrap:balance;line-height:1.28}
+.jsq .break-screen .break-options button{touch-action:manipulation}
+.jsq .break-screen .break-options button:hover{border-color:#c7bcff}
+.jsq .break-screen .break-options button:active{transform:translateY(3px);box-shadow:none}
+.jsq .break-screen .break-choice button{touch-action:manipulation}
+.jsq .break-final .break-champ{border:0}
+@media(max-width:600px){
+ .jsq .break-screen .break-options button{min-height:61px}
+ .jsq .break-screen .break-options button b{display:grid;place-items:center;width:32px;height:32px;flex:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .jsq:not(.quiet) [data-break=playing] .break-timer i{transition:transform .1s linear}
+ .jsq:not(.quiet) [data-break=playing] .break-options button{animation:break-enter .27s cubic-bezier(.22,1,.36,1) backwards}
+ .jsq:not(.quiet) .break-final .break-champ .menu-icon{animation:break-enter .4s .1s ease-out backwards}
+ @keyframes break-enter{from{opacity:0;translate:0 12px}}
+}

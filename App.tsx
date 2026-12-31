@@ -6,6 +6,7 @@ import { colors, radii, spacing } from './src/design/tokens';
 import { Mascot } from './src/components/Mascot';
 import { BottomTab, TabId } from './src/components/BottomTab';
 import { isSupabaseConfigured, supabase } from './src/lib/supabase';
+import {inviteCode} from './src/features/rooms/invite';
 import { rematchRoom } from './src/features/rooms/roomApi';
 import { dailyQuizBackend, demoQuizBackend } from './src/features/demo/demoQuizBackend';
 import { liveQuizBackend, quizBackendForSubject } from './src/features/quiz/backends';
@@ -116,7 +117,7 @@ function AppShell({ player, session, onExitDemo, onSignOutLive }: {
 }) {
   const retention = useRetention();
   const [tab, setTab] = useState<TabId>('home');
-  const [route, setRoute] = useState<Route>({ name: 'home' });
+  const [route, setRoute] = useState<Route>(()=>Platform.OS==='web'&&inviteCode()?{name:'friends'}:{ name: 'home' });
   const subjectBackend=useMemo(()=>quizBackendForSubject(route.name==='quiz'?route.subject??'all':'all'),[route.name==='quiz'?route.subject:undefined]);
   const [guessImmersive, setGuessImmersive] = useState(false);
   const [settingsOrigin, setSettingsOrigin] = useState<TabId>('home');
@@ -191,7 +192,8 @@ function AppShell({ player, session, onExitDemo, onSignOutLive }: {
   } else if (route.name === 'arcade') {
     const { ArcadeFlow } = require('./src/studio/ArcadeFlow') as typeof import('./src/studio/ArcadeFlow');
     const {Expedition}=require('./src/studio/Expedition') as typeof import('./src/studio/Expedition');
-    content = route.run.kind==='expedition'?<Expedition key={route.round} topic={route.run.topic} exit={goHome}
+    const {StarBreak} = require('./src/studio/StarBreak') as typeof import('./src/studio/StarBreak');
+    content = route.run.kind==='break'?<StarBreak key={route.round} exit={goHome}/>:route.run.kind==='expedition'?<Expedition key={route.round} topic={route.run.topic} exit={goHome}
       replay={()=>setRoute({name:'arcade',run:route.run,round:route.round+1})}/>:<ArcadeFlow key={route.round} run={route.run} exit={goHome}
       again={run=>setRoute({ name:'arcade',run,round:route.round+1 })} />;
   } else if (route.name === 'duel') {
@@ -271,7 +273,7 @@ function AppShell({ player, session, onExitDemo, onSignOutLive }: {
     return (
       <Studio screen={screenKey} active={tab} select={onTabChange}
         immersive={route.name==='arcade' || (tab === 'guessup' && guessImmersive)}
-        battle={route.name==='arcade' && ['daily','event','solo','couch'].includes(route.run.kind)}
+        battle={route.name==='arcade' && ['daily','event','solo','couch','break'].includes(route.run.kind)}
         play={run=>setRoute({name:'arcade',run,round:0})}
         room={() => setRoute({name:'friends'})}
         openSettings={() => openSettings(tab)}
